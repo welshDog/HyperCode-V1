@@ -25,14 +25,14 @@ A powerful task manager with offline support and real-time sync.
 
 **Files:**
 
-- [Basic Version](HyperCode_task_manger.hc)
-- [Enhanced Version](HyperCode_task_manger_upgade.hc)
-- [With Backend](hypercode-manger.hc)
+- [Basic Version](HyperCode_task_manager.hc)
+- [Enhanced Version](HyperCode_task_manager_upgrade.hc)
+- [With Backend](hypercode-manager.hc)
 
-**Getting Started:**
+**Run from the `examples/` directory**
 
 ```bash
-hypercode HyperCode_task_manger.hc
+hypercode HyperCode_task_manager.hc
 ```
 
 ## 📊 Data Processing
@@ -133,8 +133,8 @@ Step-by-step guides with live code.
 2. Run an example:
 
    ```bash
-   # Run task manager
-   hypercode examples/HyperCode_task_manger.hc
+   # Run the task manager from the repository root
+   hypercode examples/HyperCode_task_manager.hc
 
    # Start development server
    hypercode serve examples/dashboard/
@@ -142,11 +142,11 @@ Step-by-step guides with live code.
 
 ## 🤝 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+We welcome contributions! Please see our [Contributing Guide](../CONTRIBUTING.md) for details.
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
 
 ---
 
