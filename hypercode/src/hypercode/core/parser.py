@@ -129,9 +129,9 @@ class Parser:
 
     def block(self) -> List[Stmt]:
         statements = []
-        while not self.check(TokenType.RIGHT_BRACE) and not self.is_at_end():
+        while not self.check(TokenType.RBRACE) and not self.is_at_end():
             statements.append(self.declaration())
-        self.consume(TokenType.RIGHT_BRACE, "Expected '}' after block.")
+        self.consume(TokenType.RBRACE, "Expected '}' after block.")
         return statements
 
     def expression(self) -> Expr:
@@ -224,17 +224,7 @@ class Parser:
             return Literal(None)
 
         if self.match(TokenType.NUMBER, TokenType.STRING):
-            # Convert the string value to the appropriate Python type
-            token = self.previous()
-            if token.type == TokenType.NUMBER:
-                # Try to convert to int first, then float if needed
-                try:
-                    value = int(token.literal)
-                except ValueError:
-                    value = float(token.literal)
-            else:  # STRING
-                value = token.literal
-            return Literal(value)
+            return Literal(self.previous().literal)
 
         if self.match(TokenType.IDENTIFIER):
             return Variable(self.previous())
