@@ -22,13 +22,13 @@ Milliseconds per call, CPython 3.12.4 on macOS arm64. The numbers below are medi
 
 | Workload | Tokens incl. EOF | Lex before | Lex after | Lex + parse before | Lex + parse after |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Short input | 11 | 0.0350 | 0.0161 | 0.0496 | 0.0321 |
-| Arithmetic | 1,131 | 3.2416 | 2.0499 | 5.4094 | 4.2220 |
-| Date integers | 751 | 5.3497 | 1.4748 | 6.1955 | 2.3083 |
-| Conditions, strings and comments | 897 | 2.7944 | 1.5811 | 4.0571 | 2.8417 |
-| Mostly comments | 6 | 0.1529 | 0.1425 | 0.1597 | 0.1526 |
+| Short input | 11 | 0.0352 | 0.0163 | 0.0497 | 0.0326 |
+| Arithmetic | 1,131 | 3.2288 | 2.0448 | 5.3855 | 4.2150 |
+| Date integers | 751 | 5.3364 | 1.4771 | 6.1703 | 2.2987 |
+| Conditions, strings and comments | 897 | 2.7947 | 1.5715 | 4.0404 | 2.8413 |
+| Mostly comments | 6 | 0.1496 | 0.1415 | 0.1595 | 0.1519 |
 
-A separate cold-start check used 16 fresh Python processes per revision. The median time from just before importing `Lexer` from `hypercode.core` through the first tokenization of `var count = 5;` increased from 13.47 ms to 14.00 ms. For a single tiny program, startup can outweigh the savings.
+A separate cold-start check used 16 fresh Python processes per revision. The median time from just before importing `Lexer` from `hypercode.core` through the first tokenization of `var count = 5;` increased from 14.03 ms to 14.67 ms. For a single tiny program, startup can outweigh the savings.
 
 ## Why the gains differ
 

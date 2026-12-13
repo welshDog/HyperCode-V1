@@ -1,6 +1,7 @@
 """Public lexer behaviour across overlapping token rules."""
 
 import re
+from itertools import chain
 
 import pytest
 
@@ -58,6 +59,18 @@ def test_comment_delimiters_inside_a_string_and_offsets_after_skips():
     ]
 
 
+def test_source_cursor_points_to_first_character_during_token_emission():
+    offsets = []
+
+    class TrackingLexer(Lexer):
+        def _add_token(self, token_type, lexeme):
+            offsets.append((self.pos, lexeme))
+            super()._add_token(token_type, lexeme)
+
+    TrackingLexer("  if value;").tokenize()
+    assert offsets == [(2, "if"), (5, "value"), (10, ";"), (11, "")]
+
+
 def test_invalid_input_stops_at_the_gap_and_lexer_can_be_reused():
     lexer = Lexer("a=3; @ print(true);")
     with pytest.raises(SyntaxError, match="Invalid character '@' at line 1, column 6"):
@@ -77,6 +90,20 @@ def test_custom_rule_precedence_is_local_to_the_instance():
     assert Lexer("stop").tokenize()[0].type == T.IDENTIFIER
     custom.token_patterns.reverse()
     assert custom.tokenize()[0].type == T.IDENTIFIER
+
+
+def test_custom_rules_can_be_supplied_as_a_single_pass_iterable():
+    class Shortcuts(Lexer):
+        TOKENS = chain([(T.RETURN, "stop")], Lexer.TOKENS)
+
+    assert [t.type for t in Shortcuts("stop value").tokenize()] == [
+        T.RETURN,
+        T.IDENTIFIER,
+        T.EOF,
+    ]
+    lexer = Lexer("stop")
+    lexer.token_patterns = iter([(T.RETURN, re.compile("stop"))])
+    assert lexer.tokenize()[0].type == T.RETURN
 
 
 def test_custom_flags_and_captures_stay_local_to_the_pattern():

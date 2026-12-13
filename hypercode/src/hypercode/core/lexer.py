@@ -144,12 +144,12 @@ class Lexer:
         self.source = source
 
         self.token_patterns: List[Tuple[Optional[TokenType], Pattern]]
-        if tuple(self.TOKENS) == self._DEFAULT_RULES:
+        # A subclass may compose rules with a one-shot iterator.
+        rules = tuple(self.TOKENS)
+        if rules == self._DEFAULT_RULES:
             self.token_patterns = list(self._DEFAULT_PATTERNS)
         else:
-            self.token_patterns = [
-                (kind, re.compile(expr)) for kind, expr in self.TOKENS
-            ]
+            self.token_patterns = [(kind, re.compile(expr)) for kind, expr in rules]
 
     def tokenize(self, source: Optional[str] = None) -> List[Token]:
         """
@@ -177,7 +177,10 @@ class Lexer:
         self.column = 1
         self.tokens = []
 
-        use_defaults = tuple(self.token_patterns) == self._DEFAULT_PATTERNS
+        use_defaults = (
+            isinstance(self.token_patterns, list)
+            and tuple(self.token_patterns) == self._DEFAULT_PATTERNS
+        )
         while self.pos < len(self.source):
             if use_defaults:
                 match = self._SCANNER.match(self.source, self.pos)
@@ -190,12 +193,11 @@ class Lexer:
 
             value = match.group(0)
             self._update_position(value)
+            if token_type is not None:  # Skip whitespace and comments
+                if token_type == TokenType.IDENTIFIER:
+                    token_type = self.KEYWORDS.get(value, token_type)
+                self._add_token(token_type, value)
             self.pos = match.end()
-            if token_type is None:  # Whitespace and comments
-                continue
-            if token_type == TokenType.IDENTIFIER:
-                token_type = self.KEYWORDS.get(value, token_type)
-            self._add_token(token_type, value)
 
         self._add_token(TokenType.EOF, "")
         return self.tokens
