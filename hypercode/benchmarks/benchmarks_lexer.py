@@ -1,66 +1,75 @@
-# benchmarks/benchmark_lexer.py
-import time
-from pathlib import Path
-from src.core.lexer import Lexer
+"""Measure tokenization and tokenization plus parsing on the same inputs."""
+
+import hashlib
+import statistics
+import timeit
+
+from hypercode.core.lexer import Lexer
+from hypercode.core.parser import Parser
 
 
-def benchmark_lexer(source: str, iterations: int = 1000) -> dict:
-    """Benchmark the lexer with the given source code."""
-    total_time = 0
-    tokens_count = 0
-    errors = []
+def benchmark_lexer(source: str, iterations: int = 1000, *, parse=False) -> dict:
+    """Return a warm batch average. Propagate lexer errors to the caller."""
+    if iterations < 1:
+        raise ValueError("iterations must be positive")
 
-    for _ in range(iterations):
-        start_time = time.perf_counter()
-        lexer = Lexer(source)
-        tokens = lexer.scan_tokens()
-        end_time = time.perf_counter()
+    def run():
+        tokens = Lexer(source).tokenize()
+        if parse:
+            Parser(tokens).parse()
+        return tokens
 
-        total_time += end_time - start_time
-        tokens_count = len(tokens)
-        errors = lexer.errors
-
-    avg_time = (total_time / iterations) * 1000  # Convert to milliseconds
+    tokens = run()
+    elapsed = timeit.timeit(run, number=iterations)
     return {
-        "avg_time_ms": avg_time,
-        "tokens_count": tokens_count,
-        "errors": errors,
+        "avg_time_ms": elapsed * 1000 / iterations,
+        "tokens_count": len(tokens),
+        "errors": [],
         "iterations": iterations,
     }
 
 
 def print_benchmark_results(results: dict):
-    """Print benchmark results in a readable format."""
-    print("\n" + "=" * 50)
-    print("Lexer Benchmark Results")
-    print("=" * 50)
-    print(f"Average time per lex: {results['avg_time_ms']:.4f}ms")
+    print(f"Average time per lex: {results['avg_time_ms']:.4f} ms")
     print(f"Total tokens: {results['tokens_count']}")
     print(f"Iterations: {results['iterations']}")
 
-    if results["errors"]:
-        print("\nErrors encountered:")
-        for error in results["errors"]:
-            print(f"  - {error.message} at line {error.line}, column {error.column}")
-    else:
-        print("\nNo errors found.")
-    print("=" * 50 + "\n")
+
+def workloads():
+    yield "short", "var count = 5;\nprint(count);", 2
+    yield (
+        "arithmetic",
+        (
+            "var subtotal = 0;\n"
+            + "subtotal = subtotal + 4 * 17;\n" * 140
+            + "print(subtotal);"
+        ),
+        142,
+    )
+    yield "dates", "var date = 20261214;\n" * 150, 150
+    yield "mixed", ('var ready = true;\nif (ready) print("board"); // next\n' * 64), 128
+    yield "comments", "// start\n/* one\n two */\n" * 60 + 'print("done");', 1
 
 
 if __name__ == "__main__":
-    # Test with a sample source file
-    sample_code = """
-    // Sample HyperCode program
-    fun factorial(n) {
-        if (n <= 1) return 1;
-        return n * factorial(n - 1);
-    }
-    
-    // Calculate factorial of 5
-    var result = factorial(5);
-    print("Factorial of 5 is: " + result);
-    """
-
-    print("Running lexer benchmark with sample code...")
-    results = benchmark_lexer(sample_code, iterations=1000)
-    print_benchmark_results(results)
+    print("Median ms per call, seven batches of 20, including lexer construction")
+    print("case           tokens    lex ms   lex+parse ms   token/AST digest")
+    for name, source, expected in workloads():
+        tokens = Lexer(source).tokenize()
+        program = Parser(tokens).parse()
+        if len(program) != expected:
+            raise RuntimeError(f"{name} expected {expected} statements")
+        # Compare the same Python version across revisions. Keep hashing and
+        # structural checks outside the timed section.
+        digest = hashlib.sha256(repr((tokens, program)).encode()).hexdigest()
+        times = []
+        for parse in (False, True):
+            times.append(
+                statistics.median(
+                    benchmark_lexer(source, 20, parse=parse)["avg_time_ms"]
+                    for _ in range(7)
+                )
+            )
+        print(
+            f"{name:<13} {len(tokens):>7} {times[0]:>9.4f} {times[1]:>14.4f}   {digest}"
+        )
