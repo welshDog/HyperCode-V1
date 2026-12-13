@@ -43,7 +43,7 @@ cd   # Windows: shows C:\path\to\hypercode
 
 ---
 
-## 🔧 Step 2: Setup Local Environment (Virtual Environment)
+## 🔧 Step 2: Set Up the Local Environment (Virtual Environment)
 
 **Why**: Virtual environments isolate project dependencies and prevent conflicts with
 system Python.
@@ -210,7 +210,7 @@ pip list | grep -E "pytest|black|flake8|mypy|pre-commit"
 
 ---
 
-## 🔗 Step 5: Setup Git Hooks (Pre-commit)
+## 🔗 Step 5: Set Up Git Hooks (Pre-commit)
 
 Pre-commit hooks automatically run code quality checks before each commit, preventing
 bad code from being committed.
@@ -367,10 +367,10 @@ git status
 # Commit with a meaningful message
 git commit -m "🚀 chore: initialize HyperCode project structure
 
-- Setup complete project structure via scaffold.py
+- Set up the complete project structure via scaffold.py
 - Installed all dependencies (production + dev)
 - Configured virtual environment
-- Setup pre-commit hooks for code quality
+- Set up pre-commit hooks for code quality
 - All tests passing ✅
 - Ready for development"
 
@@ -384,7 +384,7 @@ git push origin main
 
 ## 🎯 Development Workflow
 
-Now that everything is setup, here's your daily workflow:
+Now that everything is set up, here's your daily workflow:
 
 ### Day-to-Day Development
 
