@@ -138,19 +138,19 @@ python -m src.hypercode examples/demo_ai_assist.hc
 ### Want to Learn More?
 
 **Beginner Path:**
-1. [Language Tutorial](guides/TUTORIAL.md) - Learn syntax step-by-step
-2. [Best Practices](reference/BEST_PRACTICES.md) - Write clean HyperCode
-3. [Recipes](RECIPES.md) - Copy-paste solutions
+1. [Language Tutorial](../guides/TUTORIAL.md) - Learn syntax step-by-step
+2. [Best Practices](../reference/BEST_PRACTICES.md) - Write clean HyperCode
+3. [Recipes](../guides/RECIPES.md) - Copy-paste solutions
 
 **Builder Path:**
-1. [Architecture Overview](architecture/ARCHITECTURE.md) - How HyperCode works
-2. [API Reference](reference/API_REFERENCE.md) - Built-in functions
-3. [Contributing Guide](community/CONTRIBUTING.md) - Add features
+1. [Architecture Overview](../architecture/ARCHITECTURE.md) - How HyperCode works
+2. [API Reference](../reference/API_REFERENCE.md) - Built-in functions
+3. [Contributing Guide](../community/CONTRIBUTING.md) - Add features
 
 **Power User Path:**
-1. [AI Integration Guide](guides/AI_INTEGRATION_GUIDE.md) - Supercharge with AI
-2. [VS Code Extension](../vscode-extension/README.md) - Editor support
-3. [Advanced Examples](../examples/advanced/) - Complex programs
+1. [AI Integration Guide](../guides/AI_INTEGRATION_GUIDE.md) - Supercharge with AI
+2. [VS Code Extension](../../frontend/vscode-extension/README.md) - Editor support
+3. [Advanced Examples](../../examples/EXAMPLES_README.md#advanced-topics) - Complex programs
 
 ---
 
@@ -174,7 +174,7 @@ pip install -r requirements.lock
 **Check:**
 - Are you using HyperCode syntax (not Python/JS)?
 - Did you close all quotes and brackets?
-- Check the [Syntax Cheatsheet](reference/LANGUAGE_REFERENCE.md)
+- Check the [Syntax Cheatsheet](../reference/LANGUAGE_REFERENCE.md)
 
 ### Still Stuck?
 
@@ -244,4 +244,4 @@ Congrats, you've completed the Quick Start! You can now:
 
 **Made with 💜 by neurodivergent developers, for neurodivergent developers**
 
-[Back to Main README](../README.md) | [Full Documentation](README.md) | [Contributing](community/CONTRIBUTING.md)
+[Back to Main README](../../README.md) | [Full Documentation](../README.md) | [Contributing](../community/CONTRIBUTING.md)
