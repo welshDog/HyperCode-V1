@@ -37,7 +37,10 @@ class Parser:
     def var_declaration(self) -> Stmt:
         # The 'var' keyword has already been consumed by the match() call in declaration()
         # So we can directly consume the identifier
-        name = self.consume(TokenType.IDENTIFIER, "Expected variable name.")
+        name = self.consume(
+            TokenType.IDENTIFIER,
+            "Expected variable name. Name the value, as in 'var score = 1;'",
+        )
 
         # Parse the initializer if present
         initializer = None
@@ -45,7 +48,10 @@ class Parser:
             initializer = self.expression()
 
         # Require semicolon at the end
-        self.consume(TokenType.SEMICOLON, "Expected ';' after variable declaration.")
+        self.consume(
+            TokenType.SEMICOLON,
+            "Expected ';' after variable declaration. Try 'var n = 1;'",
+        )
 
         # Create and return the Var statement
         return Var(name=name, initializer=initializer)
@@ -65,7 +71,10 @@ class Parser:
 
     def print_statement(self) -> Stmt:
         value = self.expression()
-        self.consume(TokenType.SEMICOLON, "Expected ';' after value.")
+        self.consume(
+            TokenType.SEMICOLON,
+            "Expected ';' after value. Try 'print 1;'",
+        )
         return Print(value)
 
     def return_statement(self) -> Stmt:
@@ -97,9 +106,15 @@ class Parser:
         return Expression(expr)
 
     def if_statement(self) -> Stmt:
-        self.consume(TokenType.LPAREN, "Expected '(' after 'if'.")
+        self.consume(
+            TokenType.LPAREN,
+            "Expected '(' after 'if'. Try 'if (true) print 1;'",
+        )
         condition = self.expression()
-        self.consume(TokenType.RPAREN, "Expected ')' after if condition.")
+        self.consume(
+            TokenType.RPAREN,
+            "Expected ')' after if condition. Try 'if (true) print 1;'",
+        )
 
         then_branch = self.statement()
         else_branch = None
@@ -148,7 +163,9 @@ class Parser:
                 name = expr.name
                 return Assign(name, value)
 
-            self.error(equals, "Invalid assignment target.")
+            self.error(
+                equals, "Invalid assignment target. Use a name, as in 'score = 2;'"
+            )
 
         return expr
 
@@ -207,7 +224,8 @@ class Parser:
                 expr = self.finish_call(expr)
             elif self.match(TokenType.DOT):
                 name = self.consume(
-                    TokenType.IDENTIFIER, "Expected property name after '.'."
+                    TokenType.IDENTIFIER,
+                    "Expected property name after '.'. Try 'box.size;'",
                 )
                 expr = Get(expr, name)
             else:
@@ -244,7 +262,9 @@ class Parser:
             self.consume(TokenType.RPAREN, "Expected ')' after expression.")
             return Grouping(expr)
 
-        raise self.error(self.peek(), "Expected expression.")
+        raise self.error(
+            self.peek(), "Expected expression. Add a value, as in 'print 0;'"
+        )
 
     def finish_call(self, callee: Expr) -> Call:
         paren = self.previous()
@@ -255,7 +275,10 @@ class Parser:
             while self.match(TokenType.COMMA):
                 arguments.append(self.expression())
 
-        self.consume(TokenType.RPAREN, "Expected ')' after arguments.")
+        self.consume(
+            TokenType.RPAREN,
+            "Expected ')' after arguments. Close the call, as in 'mix(1, 2);'",
+        )
         return Call(callee, paren, arguments)
 
     # Helper methods
