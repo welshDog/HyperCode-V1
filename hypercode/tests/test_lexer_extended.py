@@ -230,14 +230,15 @@ if x > 10 {
     lexer = Lexer(source)
     tokens = lexer.tokenize()
 
-    # Check positions of key tokens
-    assert tokens[0].line == 3 and tokens[0].column == 1  # let
-    assert tokens[1].line == 3 and tokens[1].column == 5  # x
-    assert tokens[2].line == 3 and tokens[2].column == 7  # =
-    assert tokens[3].line == 3 and tokens[3].column == 9  # 42
-    assert tokens[4].line == 5 and tokens[4].column == 1  # if
-    assert tokens[8].line == 5 and tokens[8].column == 11  # {
-    assert tokens[9].line == 6 and tokens[9].column == 16  # print
+    # The opening newline leaves line 1 blank. Check each source slice as well.
+    expected = [
+        (0, 2, 1), (1, 2, 5), (2, 2, 7), (3, 2, 9),
+        (4, 3, 1), (8, 3, 11), (9, 4, 5),
+    ]
+    for index, line, column in expected:
+        token = tokens[index]
+        assert (token.line, token.column) == (line, column)
+        assert source.splitlines()[line - 1].startswith(token.lexeme, column - 1)
 
 
 def test_lexer_error_recovery():
@@ -260,3 +261,12 @@ def test_lexer_error_messages():
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n", "\r"])
+def test_multiline_string_starts_at_its_opening_quote(newline):
+    source = f'print "one{newline}two";'
+    _, string, semicolon, eof = Lexer(source).tokenize()
+    assert (string.line, string.column) == (1, 7)
+    assert (semicolon.line, semicolon.column) == (2, 5)
+    assert (eof.line, eof.column) == (2, 6)
