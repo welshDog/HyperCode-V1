@@ -12,7 +12,7 @@ Before you start, make sure you have:
 
 - **Python 3.10+** → [Download](https://www.python.org/downloads/)
 - **Git** → [Download](https://git-scm.com/)
-- **Virtual environment** (built-in with Python)
+- **Virtual environment** (built into Python)
 - **pip** (comes with Python)
 
 Verify:
@@ -20,7 +20,7 @@ Verify:
 ```bash
 python --version    # Should be 3.10+
 git --version       # Should be 2.30+
-pip --version       # Should be latest
+pip --version       # Should be the latest version
 ```
 
 ---
@@ -131,7 +131,7 @@ pip install -e ".[dev]"
 # Install pre-commit hooks
 pre-commit install
 
-# Create .env file
+# Create an .env file
 cp .env.example .env
 nano .env  # Add your API keys
 
@@ -234,11 +234,11 @@ for token in tokens:
 
 ## 📚 Documentation
 
-- **Language Spec**: [docs/LANGUAGE_SPEC.md](docs/LANGUAGE_SPEC.md)
-- **AI Compatibility**: [docs/AI_COMPAT.md](docs/AI_COMPAT.md)
-- **Accessibility**: [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md)
-- **Architecture**: [docs/ARCHITECTURE.md](architecture/ARCHITECTURE.md)
-- **Contributing**: [CONTRIBUTING.md](community/CONTRIBUTING.md)
+- [Language reference](../reference/LANGUAGE_REFERENCE.md)
+- [AI and agent compatibility benchmark](../ai/HyperCode-AI-Compat-Benchmark.md)
+- [Cognitive accessibility and UX](../NeuroAccessibilityUX.md)
+- [Architecture and code map](../architecture/ARCHITECTURE.md)
+- [Contribution guide](../community/CONTRIBUTING.md)
 
 ---
 
@@ -246,7 +246,7 @@ for token in tokens:
 
 ### Problem: `ModuleNotFoundError: No module named 'core'`
 
-**Solution**: Make sure you're in the repo root and venv is activated
+**Solution**: Make sure you're in the repository root and the virtual environment is active.
 
 ```bash
 pwd  # Should show .../hypercode
@@ -274,7 +274,7 @@ pre-commit run --all-files
 
 ### Problem: Tests failing
 
-**Solution**: Check Python version and dependencies
+**Solution**: Check your Python version and dependencies.
 
 ```bash
 python --version  # Must be 3.10+
@@ -318,10 +318,10 @@ git push origin main
 
 ## 🎯 Next Steps After Installation
 
-1. **Read the docs**: Start with [LANGUAGE_SPEC.md](docs/LANGUAGE_SPEC.md)
+1. **Read the docs**: Start with [the language reference](../reference/LANGUAGE_REFERENCE.md)
 2. **Run examples**: Try programs in `examples/`
-3. **Write code**: Follow [CONTRIBUTING.md](community/CONTRIBUTING.md)
-4. **Join community**: Discord link in README
+3. **Write code**: Follow [the contribution guide](../community/CONTRIBUTING.md)
+4. **Join the community**: See the Discord link in the README.
 5. **Build amazing things**: You're ready! 🚀
 
 ---
@@ -339,7 +339,7 @@ git push origin main
 
 You now have HyperCode installed and ready to build!
 
-**Next**: Check out [CONTRIBUTING.md](community/CONTRIBUTING.md) for development workflow.
+**Next**: Check out [the contribution guide](../community/CONTRIBUTING.md) for the development workflow.
 
 **Happy coding, bro!** 👊💫
 
