@@ -6,7 +6,7 @@ This document outlines how HyperCode leverages the [hypercode-research](https://
 ## Quick Navigation
 - **Research Database**: [hypercode-research/docs/analysis](https://github.com/welshDog/hypercode-research/tree/main/docs/analysis)
 - **Integration Guide**: [RESEARCH-INTEGRATION.md](./RESEARCH-INTEGRATION.md)
-- **Launch Plan**: [LAUNCH-EXECUTION-PLAN.md](./LAUNCH-EXECUTION-PLAN.md)
+- **Launch Plan**: [LAUNCH-EXECUTION-PLAN.md](../getting-started/LAUNCH-EXECUTION-PLAN.md)
 
 ---
 
@@ -23,9 +23,9 @@ Daily research inputs flow from:
 ### 2. Analysis Phase
 Research data is processed through:
 - Pattern identification (what problems recur?)
-- Impact assessment (how many users affected?)
+- Impact assessment (how many users are affected?)
 - Feasibility evaluation (effort vs. benefit)
-- Strategic alignment (fits HyperCode mission?)
+- Strategic alignment (does it fit HyperCode’s mission?)
 
 ### 3. Implementation Roadmap
 Validated research becomes:
@@ -98,8 +98,8 @@ Key improvements:
 1. Feature implementation
 2. Community deployment
 3. Gather usage metrics and feedback
-4. Feed learnings back to research database
-5. Iterate on next version
+4. Feed findings back into the research database
+5. Iterate on the next version
 ```
 
 ---
@@ -133,11 +133,11 @@ To propose research-driven improvements:
 1. Document your finding in [hypercode-research](https://github.com/welshDog/hypercode-research)
 2. Link to relevant community discussion or data
 3. Propose impact level and implementation phase
-4. Open issue on main hypercode repo
+4. Open an issue in the main HyperCode repository
 
 ---
 
 ## See Also
 - [RESEARCH-INTEGRATION.md](./RESEARCH-INTEGRATION.md) - How to use research data
-- [LAUNCH-EXECUTION-PLAN.md](./LAUNCH-EXECUTION-PLAN.md) - Immediate launch strategy
+- [LAUNCH-EXECUTION-PLAN.md](../getting-started/LAUNCH-EXECUTION-PLAN.md) - Immediate launch strategy
 - [hypercode-research](https://github.com/welshDog/hypercode-research) - Research database
