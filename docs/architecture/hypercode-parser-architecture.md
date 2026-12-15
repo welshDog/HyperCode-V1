@@ -34,13 +34,13 @@ graph TD
 ### Semantic Pattern Matching
 - **Implementation:** `VisualSyntaxParser._build_semantic_patterns`
 - **Method:** Regex-based pattern matching for 13 distinct semantic markers.
-- **Complexity:** **O(N * P)** where N is line count and P is number of patterns (constant).
+- **Complexity:** **O(N * P)** where N is the line count and P is the number of patterns (constant).
 - **Design Choice:** Regex allows flexible parameter parsing (e.g., `@ensures("x > 0")`) that would be complex for a standard tokenizer.
 
 ### Recursive Descent Parsing
 - **Implementation:** `HyperCodeParser.parse`
 - **Method:** Standard top-down recursive descent with single-token lookahead.
-- **Complexity:** **O(N)** where N is number of tokens.
+- **Complexity:** **O(N)** where N is the number of tokens.
 - **Design Choice:** chosen for readability and ease of debugging. It maps directly to the HyperCode grammar structure.
 
 ## Known Limitations & TODOs
