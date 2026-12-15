@@ -46,7 +46,7 @@ S
 
 1. **Neurodivergent Advantage**: Dyslexic programmers show exceptional **holistic spatial visualization** and pattern recognition. Vertical indexing bypasses sequential reading completely.
 2. **Visual Memory**: The grid-based layout maps directly to how autistic and ADHD brains construct "3D mental maps" of code architecture.
-3. **No Syntax Noise**: The structure itself IS the notation—eliminates cognitive load from bracket matching, punctuation parsing.
+3. **No Syntax Noise**: The structure itself IS the notation, eliminating cognitive load from bracket matching and punctuation parsing.
 
 ### 1.2 Looping Constructs: The W-Family (W0-W5)
 
@@ -92,7 +92,7 @@ A₁₂ = Signed fraction
 A₁₃ = Complex number
 ```
 
-**Design Pattern**: Start with **absolute minimum** (single bit) and layer up through recursive composition. No "magic" types; everything built from verified primitives.
+**Design Pattern**: Start with the **absolute minimum** (a single bit) and layer up through recursive composition. No "magic" types; everything is built from verified primitives.
 
 ### 1.4 Functional Programming Elements (40 Years Early)
 
@@ -241,8 +241,8 @@ Result: **8 characters, infinite expressiveness**.
 **Brainfuck's genius is cognitive, not computational:**
 
 1. **No Abstraction Debt**: Every operation is primitive. No "magic" functions hiding complexity.
-2. **Memory Model is Explicit**: Programmer sees/controls tape directly. No garbage collection illusion.
-3. **Turing Tarpit Truth**: Programs require careful choreography of pointer and cell states—forces intentional thinking.
+2. **Memory Model is Explicit**: The programmer sees and controls the tape directly. No garbage collection illusion.
+3. **Turing Tarpit Truth**: Programs require careful choreography of pointer and cell states, which forces intentional thinking.
 4. **Compiler Simplicity**: Reference implementations are 10-20 lines of code (interpreter mode).
 
 ### 3.3 Programming Patterns (Brainfuck as Assembly)
@@ -506,9 +506,9 @@ Total: 8-16 operations, expandable via macros.
 1. Start with **formal grammar** (BNF, EBNF)
 2. Generate synthetic training data from **formal semantics rules** (not random examples)
 3. Train on **constraint-satisfaction** (given output, generate minimal code)
-4. Verify generated code via **formal type checker** before returning to user
+4. Verify generated code via a **formal type checker** before returning it to the user
 
-This inverts typical AI strategy: instead of learning from million examples, learn from **formal rules**, enabling precise code generation.
+This inverts typical AI strategy: instead of learning from a million examples, learn from **formal rules**, enabling precise code generation.
 
 ---
 
@@ -579,6 +579,6 @@ Not as archaeology, but as **foundation for the future**.
 
 **Live, Breathe, and Iterate.**
 
-This research document auto-updates as HyperCode evolves. New findings from the esoteric programming community, neurodiversity research, and AI integration feeds directly into this document.
+This research document auto-updates as HyperCode evolves. New findings from the esoteric programming community, neurodiversity research, and AI integration feed directly into this document.
 
 **The frontier is open. The conversation continues. 🚀**
