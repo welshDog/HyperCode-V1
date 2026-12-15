@@ -173,7 +173,7 @@ const resilient = await orchestrator.generateWithFallback(
   'Function to validate email addresses'
 );
 
-console.log('Generated (with automatic fallover):');
+console.log('Generated (with automatic failover):');
 console.log(resilient);
 
 // Behind the scenes:
