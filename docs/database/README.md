@@ -10,5 +10,5 @@ HyperCode's data storage and persistence layer.
 
 ## Related
 
-- [API Reference](reference/API_REFERENCE.md)
-- [Architecture](architecture/ARCHITECTURE.md)
+- [API Reference](../reference/API_REFERENCE.md)
+- [Architecture](../architecture/ARCHITECTURE.md)
