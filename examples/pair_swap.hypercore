@@ -1,0 +1,16 @@
+🧠
+# Swap adjacent pairs in a four-character ASCII tag. ABCD becomes BADC.
+# Reuse the same two cells for both pairs.
+,       # Read A into cell 0.
+>       # Keep A for later.
+,       # Read B into cell 1.
+.       # Send B first.
+<       # Return to cell 0.
+.       # Send A.
+,       # Replace A with C.
+>       # Move back to cell 1.
+,       # Replace B with D.
+.       # Send D.
+<       # Return to cell 0.
+.       # Send C. The result is BADC with no trailing newline.
+🎯
