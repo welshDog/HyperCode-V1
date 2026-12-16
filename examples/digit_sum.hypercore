@@ -1,0 +1,12 @@
+🧠
+# Add two ASCII digits whose sum fits in one digit. Input 34 gives 7.
+# Cell 0 keeps the ASCII offset. Only cell 1 needs to lose its offset.
+,                   # Read 3 as 51.
+>,                  # Read 4 as 52.
+>++++++             # Use cell 2 to count six groups.
+[<-------->-]       # Subtract 6 times 8 from cell 1, leaving 4.
+<                   # Stand on the numeric value in cell 1.
+[<+>-]              # Transfer those four units to cell 0.
+<.                  # Output 55, the ASCII code for 7.
+# A sum above 9 would print punctuation. There is no carry cell.
+🎯

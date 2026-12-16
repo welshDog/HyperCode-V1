@@ -1,0 +1,13 @@
+🧠
+# Expand one count and character pair. Input 4X gives XXXX.
+# The count must be one ASCII digit. A zero count prints nothing.
+,                   # Read the count into cell 0.
+>++++++             # Set up a counter in cell 1.
+[<-------->-]       # Remove the ASCII digit offset of 48.
+,                   # Reuse the empty counter cell to hold X.
+<                   # Return to the count.
+[                   # Skip the whole loop when the count is zero.
+    >.              # Print one copy of X.
+    <-              # Move back and consume one repetition.
+]
+🎯
