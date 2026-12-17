@@ -6,48 +6,49 @@ This guide covers the complete process for publishing the **HyperCode Visual Syn
 
 ### Required Accounts & Tools
 - **Visual Studio Code Marketplace Publisher Account** - Create at [marketplace.visualstudio.com](https://marketplace.visualstudio.com/manage)
-- **Node.js** 18+ and **npm** installed
+- **Node.js** and **npm** installed (use Node.js 22 for the packaging tools)
 - **VS Code** for testing
 - **Git** for version control
 
-### Extension Status ✅
-- **Package compiled** - TypeScript → JavaScript
-- **VSIX package created** - `hypercode-syntax-1.0.0.vsix`
-- **Metadata configured** - Repository, license, icon
-- **Documentation ready** - README.md, CHANGELOG.md
+### Before packaging
+
+Follow [Setup](README.md#setup) through `npm run compile`. Run the commands below from `frontend/vscode-extension`. The manifest references `icon.png`, which is missing from a fresh checkout. Supply the project icon at that path before packaging.
+
+```bash
+# Install the VS Code extension CLI if needed
+npm install -g @vscode/vsce
+
+# Preview the files that will go into the package
+vsce ls
+
+# Build a VSIX using the version in package.json
+vsce package
+```
+
+Test the generated VSIX locally using [Install from VSIX](README.md#from-vsix-manual). The examples below use publisher `HyperCode` and version `1.0.0` from `package.json`. Update the filename if the version changes.
 
 ## 🔧 Publishing Process
 
-### 1. **Login to VS Code Marketplace**
+### 1. **Log in to the VS Code Marketplace**
+
+Only continue if you are authorized to publish under the publisher ID in `package.json`.
 
 ```bash
-# Install vsce globally (if not already installed)
-npm install -g vsce
-
-# Login to your publisher account
-vsce login <publisher-name>
+# Log in to your publisher account
+vsce login HyperCode
 ```
 
-**Replace `<publisher-name>` with your actual publisher name** (e.g., "HyperCode")
-
-### 2. **Verify Extension Package**
+### 2. **Check publisher access**
 
 ```bash
-# List package contents
-vsce ls hypercode-syntax-1.0.0.vsix
-
-# Verify package integrity
-vsce verify-pat hypercode-syntax-1.0.0.vsix
+# Verify the token for this publisher
+vsce verify-pat HyperCode
 ```
 
-### 3. **Publish Extension**
+### 3. **Publish the tested package**
 
 ```bash
-# Publish to marketplace
-vsce publish
-
-# Or publish specific version
-vsce publish 1.0.0
+vsce publish --packagePath hypercode-syntax-1.0.0.vsix
 ```
 
 ### 4. **Alternative: Manual Upload**
@@ -64,7 +65,7 @@ If automatic publishing fails, you can upload manually:
 
 ### Extension Details
 - **Name**: HyperCode Visual Syntax
-- **ID**: hypercode-syntax
+- **ID**: HyperCode.hypercode-syntax
 - **Publisher**: HyperCode
 - **Version**: 1.0.0
 - **Category**: Languages, Other
@@ -89,7 +90,7 @@ If automatic publishing fails, you can upload manually:
 ### ✅ **Technical Requirements**
 - [ ] Extension compiles without errors
 - [ ] All dependencies declared in package.json
-- [ ] VSIX package under 5MB (currently 144KB ✅)
+- [ ] VSIX package under 5MB
 - [ ] Icon is square (128x128 recommended)
 - [ ] License file included
 - [ ] README.md formatted correctly
@@ -126,14 +127,14 @@ If automatic publishing fails, you can upload manually:
 - **Size**: 128x128 pixels
 - **Format**: PNG
 - **Design**: Clean, recognizable
-- **Current**: Using architecture.png (197KB - should optimize)
+- **Path**: `icon.png` beside `package.json`
 
 ## 🎯 Post-Publishing Tasks
 
 ### 1. **Verify Installation**
 ```bash
-# Install from marketplace
-code --install-extension hypercode.hypercode-syntax
+# Install from the Marketplace
+code --install-extension HyperCode.hypercode-syntax
 
 # Test in VS Code
 # - Open a Python file
@@ -157,17 +158,11 @@ code --install-extension hypercode.hypercode-syntax
 
 ### Update Process
 ```bash
-# Update version in package.json
-# Update CHANGELOG.md
-# Rebuild TypeScript
-npm run compile
-
-# Create new VSIX
+# Update the version in package.json and document the changes in CHANGELOG.md
 vsce package
-
-# Publish new version
-vsce publish
 ```
+
+Test the new VSIX and repeat the publishing steps using its new filename.
 
 ### Version Strategy
 - **Patch (1.0.1)**: Bug fixes, small improvements
@@ -180,9 +175,9 @@ vsce publish
 
 #### **Login Problems**
 ```bash
-# Clear cached credentials
-vsce logout
-vsce login <publisher-name>
+# Refresh the credentials for this publisher
+vsce logout HyperCode
+vsce login HyperCode
 ```
 
 #### **Package Size Issues**
@@ -220,20 +215,12 @@ vsce ls
 
 ---
 
-## 🎉 Ready to Publish!
+## Final checks
 
-The HyperCode Visual Syntax extension is **ready for marketplace publishing**:
-
-✅ **Package built**: `hypercode-syntax-1.0.0.vsix` (144KB)  
-✅ **Documentation complete**: README.md, CHANGELOG.md  
-✅ **Metadata configured**: Repository, license, icon  
-✅ **Testing verified**: All features working  
-
-**Next Steps**:
-1. Login to VS Code Marketplace
-2. Run `vsce publish`
-3. Verify installation
-4. Announce to community
+1. Complete the pre-publishing checklist and test the VSIX locally.
+2. Log in to the VS Code Marketplace and publish the tested VSIX once.
+3. Verify the installation from the Marketplace.
+4. Announce the release to the community.
 
 **Impact**: This extension will make HyperCode's neurodivergent-first design accessible to thousands of VS Code users, promoting inclusive development practices.
 
