@@ -346,4 +346,4 @@ Have thoughts on these principles? Want to propose a new one?
 
 **Made with 💜 by neurodivergent developers, for neurodivergent developers**
 
-[Back to Main Docs](README.md) | [Contributing Guide](community/CONTRIBUTING.md) | [Architecture](architecture/ARCHITECTURE.md)
+[Back to Main Docs](../README.md) | [Contributing Guide](../community/CONTRIBUTING.md) | [Architecture](../architecture/ARCHITECTURE.md)
