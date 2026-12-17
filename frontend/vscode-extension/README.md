@@ -37,7 +37,7 @@
 4. Click Install
 
 ### From VSIX (Manual)
-1. Download the latest `.vsix` file from [Releases](https://github.com/welshDog/hypercode/releases)
+1. Use a trusted `.vsix` from [Releases](https://github.com/welshDog/HyperCode-V1/releases) if available, or build one locally (see [Building](#building))
 2. In VS Code: `Extensions > Install from VSIX...`
 3. Select the downloaded file
 
@@ -104,15 +104,13 @@ The extension can be configured through VS Code settings:
 ## 🔧 Development
 
 ### Prerequisites
-- Node.js 18+
-- npm or yarn
-- TypeScript 5+
+- Node.js and npm (use Node.js 22 for the packaging tools)
 
 ### Setup
 ```bash
 # Clone the repository
-git clone https://github.com/welshDog/hypercode.git
-cd hypercode/vscode-extension
+git clone https://github.com/welshDog/HyperCode-V1.git
+cd HyperCode-V1/frontend/vscode-extension
 
 # Install dependencies
 npm install
@@ -125,11 +123,11 @@ npm run watch
 ```
 
 ### Building
-```bash
-# Compile for production
-npm run vscode:prepublish
 
-# Package extension
+Use the [publishing guide](PUBLISHING_GUIDE.md) to set up `@vscode/vsce` and check the icon path first. Packaging runs the compile step via `vscode:prepublish`.
+
+```bash
+# Package the extension
 vsce package
 ```
 
@@ -175,10 +173,10 @@ MIT License - see [LICENSE](../../LICENSE) file for details.
 
 ## 🔗 Links
 
-- **Main Project**: [HyperCode](https://github.com/welshDog/hypercode)
+- **Main Project**: [HyperCode](https://github.com/welshDog/HyperCode-V1)
 - **Documentation**: [HyperCode Docs](https://docs.hypercode.dev)
 - **Community**: [Discord](https://discord.gg/hypercode)
-- **Issues**: [GitHub Issues](https://github.com/welshDog/hypercode/issues)
+- **Issues**: [GitHub Issues](https://github.com/welshDog/HyperCode-V1/issues)
 
 ## 🙏 Acknowledgments
 
