@@ -5,6 +5,7 @@ Tests tutorials against validation rules and checks framework integrity.
 """
 
 import json
+import re
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
@@ -12,6 +13,8 @@ from enum import Enum
 from pathlib import Path
 from subprocess import CompletedProcess
 from typing import Dict, List
+
+DEFAULT_DIR = str(Path(__file__).resolve().parent)
 
 
 class TestResult(Enum):
@@ -42,25 +45,30 @@ class TestRun:
 
 
 class DuelCodeTestSuite:
-    def __init__(self, duelcode_dir: str = "DuelCode"):
+    def __init__(self, duelcode_dir: str = DEFAULT_DIR):
         self.duelcode_dir = Path(duelcode_dir)
         self.test_results: List[TestRun] = []
 
     def discover_tutorials(self) -> List[Path]:
         """Find all tutorial markdown files."""
-        tutorials: List[Path] = []
-        for pattern in ["tutorial-*.md", "*tutorial*.md"]:
-            tutorials.extend(self.duelcode_dir.glob(pattern))
-        return sorted(tutorials)
+        # Templates have a separate check. Match the same files on Windows and Unix.
+        return sorted(
+            path
+            for path in self.duelcode_dir.glob("*.md")
+            if path.is_file()
+            and "tutorial" in path.stem.lower()
+            and not path.stem.lower().startswith("template-")
+        )
 
     def run_validator(self, file_path: Path) -> CompletedProcess[str]:
         """Run the ultra validator on a file."""
         validator_path = self.duelcode_dir / "ultra_validator.py"
-        cmd = [sys.executable, str(validator_path), str(file_path)]
+        cmd = [sys.executable, "-X", "utf8", str(validator_path), str(file_path)]
 
         try:
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
-            return result
+            return subprocess.run(
+                cmd, capture_output=True, encoding="utf-8", timeout=30
+            )
         except subprocess.TimeoutExpired:
             return subprocess.CompletedProcess(cmd, -1, "", "Validator timed out")
         except Exception as e:
@@ -72,27 +80,13 @@ class DuelCodeTestSuite:
         """Parse validator output to count issues by severity."""
         counts = {"errors": 0, "warnings": 0, "info": 0}
 
-        for line in output.split("\n"):
-            line = line.strip().upper()
-            if "ERROR" in line and "ERRORS" in line:
-                # Extract number from "ERRORS (X):"
-                import re
-
-                match = re.search(r"ERRORS\s*\((\d+)\)", line)
-                if match:
-                    counts["errors"] = int(match.group(1))
-            elif "WARNING" in line and "WARNINGS" in line:
-                import re
-
-                match = re.search(r"WARNINGS\s*\((\d+)\)", line)
-                if match:
-                    counts["warnings"] = int(match.group(1))
-            elif "INFO" in line and "INFO" in line:
-                import re
-
-                match = re.search(r"INFO\s*\((\d+)\)", line)
-                if match:
-                    counts["info"] = int(match.group(1))
+        for line in output.splitlines():
+            match = re.fullmatch(
+                r"(ERRORS|WARNINGS|INFOS?)\s*\((\d+)\):?", line.strip().upper()
+            )
+            if match:
+                key = match[1].lower()
+                counts["info" if key == "infos" else key] = int(match[2])
 
         return counts
 
@@ -106,7 +100,7 @@ class DuelCodeTestSuite:
 
         print(f"Testing: {test_case.name}...", end=" ")
 
-        # Run validator
+        # Run the validator.
         import time
 
         start_time = time.time()
@@ -116,8 +110,8 @@ class DuelCodeTestSuite:
         # Parse output
         counts = self.parse_validator_output(result.stdout)
 
-        # Determine if test passed (no errors)
-        test_result = TestResult.PASSED if counts["errors"] == 0 else TestResult.FAILED
+        failed = result.returncode != 0 or counts["errors"] > 0
+        test_result = TestResult.FAILED if failed else TestResult.PASSED
 
         test_run = TestRun(
             test_case=test_case,
@@ -125,7 +119,7 @@ class DuelCodeTestSuite:
             actual_errors=counts["errors"],
             actual_warnings=counts["warnings"],
             actual_info=counts["info"],
-            output=result.stdout,
+            output=result.stdout + result.stderr,
             duration=duration,
         )
 
@@ -133,11 +127,11 @@ class DuelCodeTestSuite:
         return test_run
 
     def test_validator_integrity(self) -> TestRun:
-        """Test that validator itself is working correctly."""
+        """Test that the validator itself is working correctly."""
         test_case = TestCase(
             name="Validator Integrity Test",
             file_path="self_test",
-            description="Test validator can run without errors",
+            description="Check that the validator can run without errors",
         )
 
         print("Testing validator integrity...", end=" ")
@@ -177,6 +171,7 @@ class DuelCodeTestSuite:
         """Test that templates pass validation."""
         template_runs = []
         templates = [
+            self.duelcode_dir / "TEMPLATE-NEW-TUTORIAL.md",
             self.duelcode_dir / "TEMPLATE-TUTORIAL-ADVANCED.md",
             self.duelcode_dir / "TEMPLATE-TUTORIAL-QUICK.md",
             self.duelcode_dir / "TEMPLATE-REFERENCE.md",
@@ -198,10 +193,8 @@ class DuelCodeTestSuite:
             result = self.run_validator(template)
             counts = self.parse_validator_output(result.stdout)
 
-            # Templates pass if no errors (warnings/info are OK for templates)
-            test_result = (
-                TestResult.PASSED if counts["errors"] == 0 else TestResult.FAILED
-            )
+            failed = result.returncode != 0 or counts["errors"] > 0
+            test_result = TestResult.FAILED if failed else TestResult.PASSED
 
             test_run = TestRun(
                 test_case=test_case,
@@ -209,7 +202,7 @@ class DuelCodeTestSuite:
                 actual_errors=counts["errors"],
                 actual_warnings=counts["warnings"],
                 actual_info=counts["info"],
-                output=result.stdout,
+                output=result.stdout + result.stderr,
                 duration=0,
             )
 
@@ -298,16 +291,16 @@ def main() -> None:
 
     parser = argparse.ArgumentParser(description="DuelCode Framework Test Suite")
     parser.add_argument(
-        "--duelcode-dir", default="DuelCode", help="Path to DuelCode directory"
+        "--duelcode-dir", default=DEFAULT_DIR, help="Path to the DuelCode directory"
     )
-    parser.add_argument("--file", help="Test specific file only")
+    parser.add_argument("--file", help="Test a specific file only")
 
     args = parser.parse_args()
 
     suite = DuelCodeTestSuite(args.duelcode_dir)
 
     if args.file:
-        # Test single file
+        # Test a single file.
         file_path = Path(args.file)
         if file_path.exists():
             result = suite.test_tutorial(file_path)
@@ -317,7 +310,7 @@ def main() -> None:
             print(f"File not found: {args.file}")
             sys.exit(1)
     else:
-        # Run full suite
+        # Run the full suite.
         suite.run_all_tests()
 
     # Exit with error code if any tests failed
