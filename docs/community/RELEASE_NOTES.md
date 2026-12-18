@@ -166,15 +166,15 @@ This is the initial stable release. No breaking changes from pre-release version
 - 🎮 **Web Playground**: https://welshdog.github.io/hypercode/web-playground/
 
 ### Contributing
-- 🤝 **Contributing Guide**: [CONTRIBUTING.md](community/CONTRIBUTING.md)
-- 📋 **Code of Conduct**: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- 🤝 **Contributing Guide**: [CONTRIBUTING.md](CONTRIBUTING.md)
+- 📋 **Code of Conduct**: [CODE_OF_CONDUCT.md](../../CODE_OF_CONDUCT.md)
 - 🎯 **Issue Templates**: Neurodivergent-friendly reporting
 - 🔀 **PR Template**: Accessibility-focused reviews
 
 ### Recognition System
 - 🏆 **Contributor Badges**: Earn recognition for your impact
 - 🌟 **Community Showcase**: Featured projects and innovations
-- 📚 **Learning Resources**: Tutorials and guides from community
+- 📚 **Learning Resources**: Tutorials and guides from the community
 
 ---
 
