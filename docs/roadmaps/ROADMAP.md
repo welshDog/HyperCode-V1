@@ -222,14 +222,14 @@
 | **$250** | Medium feature, tool | 1-2 days |
 | **$500-$2,000** | Major feature, integration | 1-2 weeks |
 
-[See active bounties](./BOUNTIES.md)
+[See active bounties](../community/BOUNTIES.md)
 
 ---
 
 ## 🤝 How to Help
 
 ### 1. **Contribute Code**
-- Check [CONTRIBUTING.md](community/CONTRIBUTING.md)
+- Check [CONTRIBUTING.md](../community/CONTRIBUTING.md)
 - Pick an issue or suggest new ones
 - Get paid via bounties
 
