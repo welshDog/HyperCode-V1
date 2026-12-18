@@ -373,7 +373,7 @@ logger.error("Error occurred")
 ## 📚 Additional Resources
 
 - [Architecture Overview](architecture/ARCHITECTURE.md)
-- [Code Style Guide](STYLE_GUIDE_DRAFT.md)
+- [Code Style Guide](reference/STYLE_GUIDE_DRAFT.md)
 - [Testing Best Practices](reference/BEST_PRACTICES.md)
 - [Contributing Guidelines](community/CONTRIBUTING.md)
 

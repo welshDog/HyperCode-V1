@@ -360,4 +360,4 @@
 
 **Ready to change lives, BROski♾?** 🚀
 
-[Back to Main Docs](README.md) | [Beta Tester Guide](BETA_TESTER_GUIDE.md) | [Release Notes](../RELEASE_NOTES_V1.md)
+[Back to Main Docs](README.md) | [Beta Tester Guide](../guides/BETA_TESTER_GUIDE.md) | [Release Notes](../community/RELEASE_NOTES_V1.0.md)

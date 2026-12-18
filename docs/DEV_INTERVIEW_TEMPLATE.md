@@ -267,4 +267,4 @@ Stay in touch: [Discord / Email / GitHub]"
 
 ---
 
-[Google Forms Version](DEV_INTERVIEW_FORMS.md) | [Outreach Templates](DEV_INTERVIEW_OUTREACH.md) | [Beta Testing Guide](BETA_TESTER_GUIDE.md)
+[Google Forms Version](DEV_INTERVIEW_FORMS.md) | [Outreach Templates](DEV_INTERVIEW_OUTREACH.md) | [Beta Testing Guide](guides/BETA_TESTER_GUIDE.md)

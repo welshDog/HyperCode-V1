@@ -320,4 +320,4 @@ Cheers! 👋
 
 ---
 
-[Interview Template](DEV_INTERVIEW_TEMPLATE.md) | [Google Forms Version](DEV_INTERVIEW_FORMS.md) | [Beta Testing Guide](BETA_TESTER_GUIDE.md)
+[Interview Template](DEV_INTERVIEW_TEMPLATE.md) | [Google Forms Version](DEV_INTERVIEW_FORMS.md) | [Beta Testing Guide](guides/BETA_TESTER_GUIDE.md)
