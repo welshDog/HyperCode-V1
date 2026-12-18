@@ -68,7 +68,7 @@ For the first time, **industry-wide standards have emerged**:
 - **Tool registry system** → Natural fit for code generation
 - **Industry standard** → Reduces our maintenance burden
 
-**Action:** Implement MCP-compliant server from day one.
+**Action:** Implement an MCP-compliant server from day one.
 
 ### Decision 2: Multi-Adapter, Single Core
 **Status:** ✅ RECOMMENDED (Enterprise best practice)
@@ -79,7 +79,7 @@ For the first time, **industry-wide standards have emerged**:
 - **Ollama Adapter** → Local models (privacy-first)
 - **Generic Adapter** → Any other framework
 
-**Action:** Build plugin orchestrator to manage all adapters.
+**Action:** Build a plugin orchestrator to manage all adapters.
 
 ### Decision 3: Universal Intermediate Representation (UIR)
 **Status:** ✅ RECOMMENDED (Powers semantic validation)
@@ -95,7 +95,7 @@ For the first time, **industry-wide standards have emerged**:
 
 - **Explicit semantics** → Code's *intent* is clear
 - **Minimal noise** → Syntax doesn't distract
-- **Accessibility audit** → Every generated code checked
+- **Accessibility audit** → All generated code is checked
 
 **Action:** Every adapter must validate output for accessibility.
 
@@ -104,10 +104,10 @@ For the first time, **industry-wide standards have emerged**:
 
 - **Automatic failover** → If OpenAI fails, try Claude
 - **Circuit breakers** → Don't hammer failing services
-- **Health monitoring** → Know adapter status in real-time
+- **Health monitoring** → Know adapter status in real time
 - **Graceful degradation** → Always return *something*
 
-**Action:** Build resilience into orchestrator from day one.
+**Action:** Build resilience into the orchestrator from day one.
 
 ---
 
@@ -160,7 +160,7 @@ For the first time, **industry-wide standards have emerged**:
 
 **Total Investment:** ~$200K-245K  
 **Timeline:** 20 weeks (5 months)  
-**Team Size:** 3-4 full-time equivalent
+**Team Size:** 3-4 full-time equivalents
 
 ---
 
@@ -203,8 +203,8 @@ For the first time, **industry-wide standards have emerged**:
 - **Test rigorously** - Each adapter needs unit + integration tests
 
 ### DON'T ❌
-- **Lock into one framework** - Vendor independence is core value
-- **Reinvent standards** - Use MCP, don't build custom protocol
+- **Lock into one framework** - Vendor independence is a core value
+- **Reinvent standards** - Use MCP. Don't build a custom protocol.
 - **Skip accessibility** - Check every generated line
 - **Assume connectivity** - Design for offline + degraded scenarios
 - **Mix concerns** - Keep adapters focused, thin, stateless
@@ -334,10 +334,10 @@ For the first time, **industry-wide standards have emerged**:
 
 ## 🙏 Call to Action
 
-This is **unprecedented opportunity**:
+This is an **unprecedented opportunity**:
 - Industry consensus around MCP (very rare)
 - AI agent era just beginning (2025)
-- Neurodivergent accessibility emerging as key concern
+- Neurodivergent accessibility emerging as a key concern
 - Open source community hungry for alternatives
 
 **HyperCode can lead this movement.** We have:
