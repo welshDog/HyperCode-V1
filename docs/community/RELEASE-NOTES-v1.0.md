@@ -105,8 +105,8 @@ npm run compile
 
 ### Workarounds
 
-- See troubleshooting guide for AI adapter setup
-- Use code folding for large files in spatial visualizer
+- See the troubleshooting guide for AI adapter setup
+- Use code folding for large files in the spatial visualizer
 - Check MkDocs configuration for documentation issues
 
 ---
@@ -153,10 +153,10 @@ npm run compile
 
 ### Available Docs
 
-- [Installation Guide](docs/INSTALL.md)
-- [User Manual](docs/HyperCode-Build-Guide.md)
-- [API Reference](docs/hypercode_architecture.md)
-- [Contributing Guide](community/CONTRIBUTING.md)
+- [Installation Guide](../getting-started/INSTALL.md)
+- [User Manual](../guides/HyperCode-Build-Guide.md)
+- [API Reference](../reference/API_REFERENCE.md)
+- [Contributing Guide](CONTRIBUTING.md)
 
 ### Community Resources
 
