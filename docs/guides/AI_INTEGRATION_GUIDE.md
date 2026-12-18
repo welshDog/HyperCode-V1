@@ -21,7 +21,7 @@ HyperCode is designed to be **AI-augmented from the ground up**. This means AI i
 
 - **Clean, consistent syntax** - Easier for models to parse and generate
 - **Explicit structure** - No hidden magic, everything is declarative
-- **Natural language keywords** - Reads like English, not cryptic symbols
+- **Natural language keywords** - Read like English, not cryptic symbols
 - **Predictable patterns** - AI can learn and suggest completions confidently
 
 ---
@@ -110,7 +110,7 @@ Real-time suggestions as you type.
 ### 3. **Natural Language Code Generation**
 **Location:** `src/ai/generation.py`
 
-Write what you want in plain English, get HyperCode.
+Write what you want in plain English and get HyperCode.
 
 **Example:**
 ```
