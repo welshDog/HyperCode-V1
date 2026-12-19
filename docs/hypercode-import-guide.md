@@ -73,7 +73,23 @@ entries:
 }
 ```
 
-### Step 3: Import Your Data
+### Step 3: Check your template
+
+From the repository root, run either command with the path to your JSON file.
+
+```bash
+python hypercode/src/utils/import-helper.py validate perplexity_space_import_template.json
+python hypercode/src/utils/import-helper.py report perplexity_space_import_template.json
+```
+
+Both commands check the file before import. If you see `Document 0`, check the
+first entry in `documents`. Fix the listed errors and run the command again.
+An invalid file returns exit code `1`. A missing path returns `2`.
+
+On success, `report` also shows sizes, URLs and tag counts. If a document uses
+the same tag twice, it counts once in the breakdown. Neither command imports data.
+
+### Step 4: Import Your Data
 
 **Option A: Using the Collector Script**
 

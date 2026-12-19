@@ -92,9 +92,8 @@ def test_reject_invalid_template(cli, raw, reason):
 @pytest.mark.parametrize("command", ["validate", "report"])
 def test_invalid_tags_show_the_validation_error(cli, document, command):
     document["tags"] = ["docs", 1]
-    Path("input.json").write_text(
-        json.dumps({"documents": [document]}), encoding="utf-8"
-    )
+    data = json.dumps({"documents": [document]})
+    Path("input.json").write_text(data, encoding="utf-8")
     status, output = cli(command, "input.json")
     assert status != 0
     assert "Document 0 ('Notes'): All tags must be strings" in output
@@ -133,9 +132,8 @@ def test_report_counts_each_document_once_per_tag(cli, document):
     assert "Total Tags: 2" in report
     assert "Total Content Size: 23 characters" in report
     assert "Documents with URLs: 1" in report
-    assert report.index("docs: 1 document(s)") < report.index(
-        "user-guide: 2 document(s)"
-    )
+    docs = report.index("docs: 1 document(s)")
+    assert docs < report.index("user-guide: 2 document(s)")
     assert report.index("1. Notes") < report.index("2. Café")
     assert "URL: https://example.org/notes" in report
 
@@ -187,6 +185,6 @@ def test_cannot_write_generated_file(cli, command, output_file):
 def test_generated_instructions_and_script(cli):
     assert cli("generate-instructions")[0] == 0
     guide = Path("FILL_TEMPLATE_GUIDE.md").read_text(encoding="utf-8")
-    assert "perplexity_space_import_template.json" in guide
+    assert "import-helper.py validate perplexity_space_import_template.json" in guide
     assert cli("generate-script")[0] == 0
     compile(Path("import_space.py").read_bytes(), "import_space.py", "exec")

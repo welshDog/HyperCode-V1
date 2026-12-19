@@ -97,9 +97,8 @@ class SpaceImportHelper:
                 continue
             is_valid, error = self.validate_document(doc)
             if not is_valid:
-                errors.append(
-                    f"Document {i} ('{doc.get('title', 'UNKNOWN')}'): {error}"
-                )
+                title = doc.get("title", "UNKNOWN")
+                errors.append(f"Document {i} ('{title}'): {error}")
 
         return len(errors) == 0, errors
 
@@ -113,17 +112,20 @@ class SpaceImportHelper:
             f"   • Total Documents: {len(self.documents)}",
         ]
 
-        # Calculate stats
-        total_content = sum(len(doc.get("content", "")) for doc in self.documents)
-        all_tags = set()
-        urls_count = sum(1 for doc in self.documents if doc.get("url"))
-
+        total_content = 0
+        urls_count = 0
+        tag_counts: dict[str, int] = {}
         for doc in self.documents:
-            all_tags.update(doc.get("tags", []))
+            total_content += len(doc.get("content", ""))
+            if doc.get("url"):
+                urls_count += 1
+            # A repeated tag contributes only once to the document count.
+            for tag in set(doc.get("tags", ())):
+                tag_counts[tag] = tag_counts.get(tag, 0) + 1
 
         report.extend(
             [
-                f"   • Total Tags: {len(all_tags)}",
+                f"   • Total Tags: {len(tag_counts)}",
                 f"   • Documents with URLs: {urls_count}",
                 f"   • Total Content Size: {total_content:,} characters",
             ]
@@ -131,15 +133,14 @@ class SpaceImportHelper:
 
         # Tag breakdown
         report.append("\n🏷️  Tags Used:")
-        tag_list = sorted(all_tags)
-        for tag in tag_list:
-            count = sum(1 for doc in self.documents if tag in doc.get("tags", []))
+        for tag in sorted(tag_counts):
+            count = tag_counts[tag]
             report.append(f"   • {tag}: {count} document(s)")
 
         # Document list
         report.append("\n📋 Documents:")
         for i, doc in enumerate(self.documents, 1):
-            tags = ", ".join(doc.get("tags", []))
+            tags = ", ".join(doc.get("tags", ()))
             report.append(f"   {i}. {doc.get('title', 'UNTITLED')}")
             report.append(f"      Tags: {tags}")
             report.append(f"      Size: {len(doc.get('content', '')):,} chars")
@@ -250,10 +251,10 @@ if __name__ == "__main__":
 
 ## Validation
 
-Run this to check your template:
+From the repository root, check your template before importing.
 
 ```bash
-python3 -c "import json; json.load(open('perplexity_space_import_template.json'))" && echo "✅ Valid!"
+python3 hypercode/src/utils/import-helper.py validate perplexity_space_import_template.json
 ```
 
 ## Need Help?
