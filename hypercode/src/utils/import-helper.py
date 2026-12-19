@@ -4,10 +4,11 @@ HyperCode Perplexity Space Import Helper
 Streamlines the process of converting your Perplexity Space data into the HyperCode knowledge base
 """
 
+from __future__ import annotations
+
 import json
 import sys
 from pathlib import Path
-from typing import Dict, List
 
 
 class SpaceImportHelper:
@@ -16,15 +17,14 @@ class SpaceImportHelper:
     def __init__(self, output_dir: str = "data"):
         self.output_dir = Path(output_dir)
         self.output_dir.mkdir(exist_ok=True)
-        self.documents: List[Dict] = []
+        self.documents: list[dict] = []
 
-    def validate_document(self, doc: Dict) -> tuple[bool, str]:
+    def validate_document(self, doc: dict) -> tuple[bool, str]:
         """
         Validate a document structure
         Returns (is_valid, error_message)
         """
         required_fields = ["title", "content", "tags"]
-        optional_fields = ["url"]
 
         # Check required fields
         for field in required_fields:
@@ -54,9 +54,8 @@ class SpaceImportHelper:
                 return False, f"Tag '{tag}' must be lowercase with hyphens (not spaces)"
 
         # Validate URL (optional)
-        if "url" in doc and doc["url"] is not None:
-            if not isinstance(doc["url"], str):
-                return False, "URL must be a string or null"
+        if doc.get("url") is not None and not isinstance(doc["url"], str):
+            return False, "URL must be a string or null"
 
         return True, ""
 
@@ -66,8 +65,11 @@ class SpaceImportHelper:
             with open(filepath, "r", encoding="utf-8") as f:
                 data = json.load(f)
 
-            if "documents" not in data:
+            if not isinstance(data, dict) or "documents" not in data:
                 print("❌ Error: JSON must contain 'documents' key")
+                return False
+            if not isinstance(data["documents"], list):
+                print("❌ Error: 'documents' must be a list")
                 return False
 
             self.documents = data["documents"]
@@ -76,24 +78,32 @@ class SpaceImportHelper:
         except json.JSONDecodeError as e:
             print(f"❌ JSON Parse Error: {e}")
             return False
+        except UnicodeDecodeError:
+            print("❌ Save the template as UTF-8 and try again")
+            return False
         except FileNotFoundError:
             print(f"❌ File not found: {filepath}")
             return False
+        except OSError as e:
+            print(f"❌ Cannot read template: {e}")
+            return False
 
-    def validate_all(self) -> tuple[bool, List[str]]:
+    def validate_all(self) -> tuple[bool, list[str]]:
         """Validate all loaded documents"""
         errors = []
         for i, doc in enumerate(self.documents):
+            if not isinstance(doc, dict):
+                errors.append(f"Document {i}: Expected a JSON object")
+                continue
             is_valid, error = self.validate_document(doc)
             if not is_valid:
-                errors.append(
-                    f"Document {i} ('{doc.get('title', 'UNKNOWN')}'): {error}"
-                )
+                title = doc.get("title", "UNKNOWN")
+                errors.append(f"Document {i} ('{title}'): {error}")
 
         return len(errors) == 0, errors
 
     def generate_report(self) -> str:
-        """Generate a validation report"""
+        """Generate a report for documents that passed validate_all()."""
         report = [
             "\n" + "=" * 60,
             "🔍 HyperCode Space Import Validation Report",
@@ -102,17 +112,20 @@ class SpaceImportHelper:
             f"   • Total Documents: {len(self.documents)}",
         ]
 
-        # Calculate stats
-        total_content = sum(len(doc.get("content", "")) for doc in self.documents)
-        all_tags = set()
-        urls_count = sum(1 for doc in self.documents if doc.get("url"))
-
+        total_content = 0
+        urls_count = 0
+        tag_counts: dict[str, int] = {}
         for doc in self.documents:
-            all_tags.update(doc.get("tags", []))
+            total_content += len(doc.get("content", ""))
+            if doc.get("url"):
+                urls_count += 1
+            # A repeated tag contributes only once to the document count.
+            for tag in set(doc.get("tags", ())):
+                tag_counts[tag] = tag_counts.get(tag, 0) + 1
 
         report.extend(
             [
-                f"   • Total Tags: {len(all_tags)}",
+                f"   • Total Tags: {len(tag_counts)}",
                 f"   • Documents with URLs: {urls_count}",
                 f"   • Total Content Size: {total_content:,} characters",
             ]
@@ -120,15 +133,14 @@ class SpaceImportHelper:
 
         # Tag breakdown
         report.append("\n🏷️  Tags Used:")
-        tag_list = sorted(all_tags)
-        for tag in tag_list:
-            count = sum(1 for doc in self.documents if tag in doc.get("tags", []))
+        for tag in sorted(tag_counts):
+            count = tag_counts[tag]
             report.append(f"   • {tag}: {count} document(s)")
 
         # Document list
         report.append("\n📋 Documents:")
         for i, doc in enumerate(self.documents, 1):
-            tags = ", ".join(doc.get("tags", []))
+            tags = ", ".join(doc.get("tags", ()))
             report.append(f"   {i}. {doc.get('title', 'UNTITLED')}")
             report.append(f"      Tags: {tags}")
             report.append(f"      Size: {len(doc.get('content', '')):,} chars")
@@ -186,7 +198,7 @@ if __name__ == "__main__":
                 f.write(script)
             print(f"✅ Generated import script: {output_file}")
             return True
-        except Exception as e:
+        except OSError as e:
             print(f"❌ Failed to create script: {e}")
             return False
 
@@ -239,10 +251,10 @@ if __name__ == "__main__":
 
 ## Validation
 
-Run this to check your template:
+From the repository root, check your template before importing.
 
 ```bash
-python3 -c "import json; json.load(open('perplexity_space_import_template.json'))" && echo "✅ Valid!"
+python3 hypercode/src/utils/import-helper.py validate perplexity_space_import_template.json
 ```
 
 ## Need Help?
@@ -256,12 +268,12 @@ Check the error message and fix accordingly.
                 f.write(instructions)
             print(f"✅ Generated instructions: {output_file}")
             return True
-        except Exception as e:
+        except OSError as e:
             print(f"❌ Failed to create instructions: {e}")
             return False
 
 
-def main():
+def main() -> int:
     """CLI interface for the import helper"""
 
     if len(sys.argv) < 2:
@@ -270,53 +282,47 @@ def main():
 🚀 HyperCode Perplexity Space Import Helper
 
 Usage:
-  python import_helper.py validate <template.json>     # Validate template
-  python import_helper.py report <template.json>       # Generate report
-  python import_helper.py generate-script              # Create import script
-  python import_helper.py generate-instructions        # Create instruction guide
+  python import-helper.py validate <template.json>     # Validate template
+  python import-helper.py report <template.json>       # Generate report
+  python import-helper.py generate-script              # Create import script
+  python import-helper.py generate-instructions        # Create instruction guide
         """
         )
-        return
+        return 0
 
     helper = SpaceImportHelper()
     command = sys.argv[1]
 
-    if command == "validate":
+    if command in ("validate", "report"):
         if len(sys.argv) < 3:
             print("❌ Please specify template file")
-            return
+            return 2
+        if not helper.load_template(sys.argv[2]):
+            return 1
 
-        if helper.load_template(sys.argv[2]):
-            is_valid, errors = helper.validate_all()
-            if is_valid:
-                print("✅ Template is valid and ready for import!")
-            else:
-                print("❌ Validation errors found:")
-                for error in errors:
-                    print(f"   • {error}")
+        is_valid, errors = helper.validate_all()
+        if not is_valid:
+            print("❌ Validation errors found:")
+            for error in errors:
+                print(f"   • {error}")
+            return 1
 
-    elif command == "report":
-        if len(sys.argv) < 3:
-            print("❌ Please specify template file")
-            return
-
-        if helper.load_template(sys.argv[2]):
-            is_valid, errors = helper.validate_all()
+        if command == "report":
             print(helper.generate_report())
-            if not is_valid:
-                print("⚠️  Validation errors:")
-                for error in errors:
-                    print(f"   • {error}")
+        else:
+            print("✅ Template is valid and ready for import!")
+        return 0
 
-    elif command == "generate-script":
-        helper.create_import_script("import_space.py")
+    if command == "generate-script":
+        return 0 if helper.create_import_script("import_space.py") else 1
 
-    elif command == "generate-instructions":
-        helper.create_template_instructions("FILL_TEMPLATE_GUIDE.md")
+    if command == "generate-instructions":
+        created = helper.create_template_instructions("FILL_TEMPLATE_GUIDE.md")
+        return 0 if created else 1
 
-    else:
-        print(f"❌ Unknown command: {command}")
+    print(f"❌ Unknown command: {command}")
+    return 2
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
