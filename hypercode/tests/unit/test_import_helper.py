@@ -142,14 +142,46 @@ def test_report_counts_each_document_once_per_tag(cli, document):
 
 def test_missing_file(cli):
     status, output = cli("report", "missing.json")
-    assert status != 0
+    assert status == 1
     assert "File not found" in output
+
+
+def test_directory_instead_of_template(cli):
+    status, output = cli("report", ".")
+    assert status == 1
+    assert "Cannot read template" in output
 
 
 def test_missing_path(cli):
     status, output = cli("validate")
-    assert status != 0
+    assert status == 2
     assert "specify template file" in output
+
+
+def test_unknown_command(cli):
+    status, output = cli("unknown")
+    assert status == 2
+    assert "Unknown command" in output
+
+
+def test_usage_shows_script_name(cli):
+    status, output = cli()
+    assert status == 0
+    assert f"{SCRIPT.name} report" in output
+
+
+@pytest.mark.parametrize(
+    "command,output_file",
+    [
+        ("generate-instructions", "FILL_TEMPLATE_GUIDE.md"),
+        ("generate-script", "import_space.py"),
+    ],
+)
+def test_cannot_write_generated_file(cli, command, output_file):
+    Path(output_file).mkdir()
+    status, output = cli(command)
+    assert status == 1
+    assert "Failed to create" in output
 
 
 def test_generated_instructions_and_script(cli):
