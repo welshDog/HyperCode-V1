@@ -114,7 +114,7 @@ For developers facing financial barriers, **small bounties on specific issues** 
 
 **Problem-Focused Bounties**: Instead of "write feature X" ($300), post "improve error messages in parser for neurodivergent users" ($250). This attracts contributors motivated by impact, not just payment.
 
-**Accessibility/DEI Bounties Receive Premiums**: A fix that improves access for disabled users gets 20% bonus. An educational resource explaining HyperCode to underrepresented communities gets 30% premium. This incentive structure embeds values into rewards.
+**Accessibility/DEI Bounties Receive Premiums**: A fix that improves access for disabled users gets a 20% bonus. An educational resource explaining HyperCode to underrepresented communities gets a 30% premium. This incentive structure embeds values into rewards.
 
 **Transparent Bounty Process**:
 1. Posted on issues 2 weeks before target date
@@ -133,7 +133,7 @@ For developers who commit sustained time, create paid roles that don't require e
 - Organize monthly office hours and social events
 - Facilitate mentorship matching
 - Collect and synthesize community feedback
-- Requirement: Have been active contributor for 6+ months
+- Requirement: Have been an active contributor for 6+ months
 
 **Documentation Leads** ($4,000/year, 8-10 hours/month)
 - Audit and improve documentation for accessibility
@@ -168,7 +168,7 @@ All roles are renewable annually with option to reduce hours or step down withou
 - Geographic diversity of Stewards and Ambassadors
 - Whether accessibility-focused work is proportionally rewarded
 
-Set annual targets (e.g., 40% of community spotlight features highlight women/non-binary coders, 30% highlight developers from Global South).
+Set annual targets (e.g., 40% of community spotlight features highlight women/non-binary coders, 30% highlight developers from the Global South).
 
 ---
 
@@ -206,7 +206,7 @@ Before code, build psychological and practical readiness:
 
 **Setup Validation Without Gatekeeping**:
 - Provide a small "sanity check" script (run one command, confirm output matches expected)
-- If script fails, auto-generates troubleshooting guide with common solutions
+- If the script fails, it automatically generates a troubleshooting guide with common solutions
 - Open support channel specifically for setup questions ("setup-help" with 24-48hr response SLA)
 - Optional: "Setup buddy" matches new contributor with experienced developer for 1 synchronous call if they prefer
 
@@ -247,7 +247,7 @@ For each "Good First Issue," include:
    - When merged, what recognition happens automatically? (badge? tweet? newsletter mention?)
    - How will we celebrate this contribution in community?
 
-**"Good First Issue" Quota**: Maintain **minimum of 5-8 open Good First Issues** at any time. If all GFIs are claimed, maintainers' OKR includes "create 3 new GFIs this week." Make this visible on project board with progress tracker.
+**"Good First Issue" Quota**: Maintain **a minimum of 5-8 open Good First Issues** at any time. If all GFIs are claimed, maintainers' OKR includes "create 3 new GFIs this week." Make this visible on the project board with a progress tracker.
 
 #### Level 3: Peer Code Review Designed for Learning
 
@@ -357,7 +357,7 @@ HyperCode's adoption in schools, bootcamps, and self-learning requires different
 
 #### Level 2: Bootcamp and Career Transition Programs
 
-**The Opportunity**: Coding bootcamps serve 500,000+ students annually, many from marginalized backgrounds. Yet most bootcamps use languages chosen for industry relevance (JavaScript, Python), not accessibility. HyperCode can differentiate bootcamps by offering neurodivergent-friendly alternative pathway.
+**The Opportunity**: Coding bootcamps serve 500,000+ students annually, many from marginalized backgrounds. Yet most bootcamps use languages chosen for industry relevance (JavaScript, Python), not accessibility. HyperCode can differentiate bootcamps by offering a neurodivergent-friendly alternative pathway.
 
 **Bootcamp Partnership Model**:
 
@@ -527,13 +527,13 @@ HyperCode's adoption in schools, bootcamps, and self-learning requires different
 
 **Seek Accreditation**:
 - Partner with recognized CS education bodies (ACM, ISTE, regional accreditors)
-- Create "HyperCode Professional Development" certificate program (recognizes completion of 20+ hours training)
-- Teachers earning certificate can potentially get continuing education credits in some regions
+- Create a "HyperCode Professional Development" certificate program (recognizes completion of 20+ hours of training)
+- Teachers earning the certificate can potentially get continuing education credits in some regions
 
 **Ministry of Education Outreach**:
 - Develop policy briefs for education ministers: "Why Neurodivergent-First Programming Language Matters" (evidence-based)
 - Partner with national education ministries in pilot countries (e.g., Estonia, Uruguay, South Korea—countries with strong CS education infrastructure)
-- Position HyperCode as differentiator in global CS education market
+- Position HyperCode as a differentiator in the global CS education market
 
 ---
 
@@ -583,7 +583,7 @@ HyperCode's adoption in schools, bootcamps, and self-learning requires different
 
 ### Year 3: Institutionalization and Movement Building
 
-**Focus**: Position HyperCode as essential part of inclusive CS education landscape
+**Focus**: Position HyperCode as an essential part of the inclusive CS education landscape
 
 **Q1-Q2 2028**
 - HyperCode adopted by 200+ schools and 50+ bootcamps
@@ -605,7 +605,7 @@ HyperCode's adoption in schools, bootcamps, and self-learning requires different
 **Community Health**:
 - Active contributors/month (target: 100 → 500 → 1,000)
 - Retention rate 6-month post-first-contribution (target: 40% → 60%)
-- Demographic breakdown: % neurodivergent, % underrepresented groups, % from Global South
+- Demographic breakdown: % neurodivergent, % underrepresented groups, % from the Global South
 - Contributor satisfaction survey (quarterly): "I feel welcomed," "I feel I can contribute," "I've found mentors/friends"
 - Response time to first-time contributor questions (target: <24 hours)
 
