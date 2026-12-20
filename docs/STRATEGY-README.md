@@ -22,15 +22,15 @@ HyperCode is a **neurodivergent-first programming language** backed by rigorous 
 ### By Your Role
 
 #### 🧑‍💻 **Developers & Contributors**
-1. Start: [RESEARCH-INTEGRATION.md](./RESEARCH-INTEGRATION.md)
+1. Start: [RESEARCH-INTEGRATION.md](community/RESEARCH-INTEGRATION.md)
    - Understand how research informs code decisions
    - Learn the contribution workflow
 
-2. Next: [RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md](roadmaps/ROADMAP.md)
+2. Next: [RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md](community/RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md)
    - See the 4-phase execution plan
    - Find your contribution area
 
-3. Launch: [LAUNCH-EXECUTION-PLAN.md](./LAUNCH-EXECUTION-PLAN.md)
+3. Launch: [LAUNCH-EXECUTION-PLAN.md](getting-started/LAUNCH-EXECUTION-PLAN.md)
    - Help execute this weekend's community launch
    - Use ready-made social media templates
 
@@ -47,11 +47,11 @@ HyperCode is a **neurodivergent-first programming language** backed by rigorous 
 3. Contribute: Help expand the research—it directly feeds feature development
 
 #### 🌍 **Community Members & Advocates**
-1. Start: [LAUNCH-EXECUTION-PLAN.md](./LAUNCH-EXECUTION-PLAN.md)
+1. Start: [LAUNCH-EXECUTION-PLAN.md](getting-started/LAUNCH-EXECUTION-PLAN.md)
    - Ready-made posts for Reddit, Twitter, Discord
-   - Share to your communities
+   - Share these posts with your communities
 
-2. Learn: [RESEARCH-INTEGRATION.md](./RESEARCH-INTEGRATION.md)
+2. Learn: [RESEARCH-INTEGRATION.md](community/RESEARCH-INTEGRATION.md)
    - Understand the "why" behind HyperCode
    - Share this with others
 
@@ -65,9 +65,9 @@ HyperCode is a **neurodivergent-first programming language** backed by rigorous 
 
 | Document | Purpose | Read Time | For Whom |
 |----------|---------|-----------|----------|
-| **[RESEARCH-INTEGRATION.md](./RESEARCH-INTEGRATION.md)** | How research feeds development | 8 min | Everyone |
-| **[LAUNCH-EXECUTION-PLAN.md](./LAUNCH-EXECUTION-PLAN.md)** | 4-hour weekend launch campaign | 10 min | Advocates & developers |
-| **[RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md](roadmaps/ROADMAP.md)** | Phase 1-4 strategic planning | 12 min | Developers & strategists |
+| **[RESEARCH-INTEGRATION.md](community/RESEARCH-INTEGRATION.md)** | How research feeds development | 8 min | Everyone |
+| **[LAUNCH-EXECUTION-PLAN.md](getting-started/LAUNCH-EXECUTION-PLAN.md)** | 4-hour weekend launch campaign | 10 min | Advocates & developers |
+| **[RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md](community/RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md)** | Phase 1-4 strategic planning | 12 min | Developers & strategists |
 | **[STRATEGY-README.md](./STRATEGY-README.md)** | This document—master navigation | 5 min | Everyone starting out |
 
 ### Research Database
@@ -75,7 +75,7 @@ HyperCode is a **neurodivergent-first programming language** backed by rigorous 
 - `docs/analysis/project-analysis.md` - Market, technical, and strategic research
 - `docs/analysis/community-launch-strategy.md` - Community platforms & messaging
 - `docs/analysis/automation-roadmap.md` - Technical automation and workflows
-- `docs/analysis/README.md` - Navigation for research folder
+- `docs/analysis/README.md` - Navigation for the research folder
 
 ---
 
@@ -97,7 +97,7 @@ HyperCode is a **neurodivergent-first programming language** backed by rigorous 
 - Advanced features, enterprise tooling
 - Position HyperCode for market leadership
 
-👉 **Full details**: [RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md](roadmaps/ROADMAP.md)
+👉 **Full details**: [RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md](community/RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md)
 
 ---
 
@@ -108,15 +108,15 @@ HyperCode is a **neurodivergent-first programming language** backed by rigorous 
 ### What's Happening
 - Structured launch campaign across Reddit, Twitter, Discord
 - Community-first approach for neurodivergent developers
-- Data-backed messaging from research database
+- Data-backed messaging from the research database
 
 ### How to Help
-1. Read [LAUNCH-EXECUTION-PLAN.md](./LAUNCH-EXECUTION-PLAN.md)
+1. Read [LAUNCH-EXECUTION-PLAN.md](getting-started/LAUNCH-EXECUTION-PLAN.md)
 2. Use the provided templates
 3. Post to your communities
 4. Track results
 
-👉 **Launch guide**: [LAUNCH-EXECUTION-PLAN.md](./LAUNCH-EXECUTION-PLAN.md)
+👉 **Launch guide**: [LAUNCH-EXECUTION-PLAN.md](getting-started/LAUNCH-EXECUTION-PLAN.md)
 
 ---
 
@@ -151,13 +151,13 @@ Every document in this repo links back to research sources. Every feature is gro
 A: Read this document, then pick your role above and follow the path.
 
 **Q: How do I contribute?**
-A: Start with [RESEARCH-INTEGRATION.md](./RESEARCH-INTEGRATION.md) → Find your area in the roadmap → Open an issue or PR.
+A: Start with [RESEARCH-INTEGRATION.md](community/RESEARCH-INTEGRATION.md) → Find your area in the roadmap → Open an issue or PR.
 
 **Q: What's the relationship between the two repos?**
-A: hypercode-research feeds data and analysis into the main hypercode repo. One is research, one is execution.
+A: hypercode-research feeds data and analysis into the main hypercode repo. One focuses on research, and the other focuses on execution.
 
 **Q: Can I use the launch templates?**
-A: Yes! They're in [LAUNCH-EXECUTION-PLAN.md](./LAUNCH-EXECUTION-PLAN.md). Modify for your community.
+A: Yes! They're in [LAUNCH-EXECUTION-PLAN.md](getting-started/LAUNCH-EXECUTION-PLAN.md). Modify them for your community.
 
 **Q: How often is the research updated?**
 A: Continuously via automated workflows (coming soon via GitHub Actions).
@@ -168,7 +168,7 @@ A: Continuously via automated workflows (coming soon via GitHub Actions).
 
 | Metric | Target | Timeline |
 |--------|--------|----------|
-| GitHub Stars | 500+ | By end of Phase 1 |
+| GitHub Stars | 500+ | By the end of Phase 1 |
 | Active Contributors | 50+ | By Month 3 |
 | Research Database Entries | 100+ | Living/continuous |
 | Community Discussion Topics | 200+ | By Month 4 |
@@ -185,7 +185,7 @@ A: Continuously via automated workflows (coming soon via GitHub Actions).
 - STRATEGY-README.md (this) + RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md
 
 ### Full Understanding
-- All four core docs + explore hypercode-research database
+- Read all four core docs and explore the hypercode-research database
 
 ### Contribution Ready
 - Full understanding + review LAUNCH-EXECUTION-PLAN.md + pick a task in the roadmap
@@ -203,10 +203,10 @@ A: Continuously via automated workflows (coming soon via GitHub Actions).
 
 ## 📞 Need Help?
 
-- **Strategy Questions**: Check [RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md](roadmaps/ROADMAP.md)
+- **Strategy Questions**: Check [RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md](community/RESEARCH-DRIVEN-IMPROVEMENT-ROADMAP.md)
 - **Research Details**: Visit [hypercode-research](https://github.com/welshDog/hypercode-research)
-- **Launch Help**: See [LAUNCH-EXECUTION-PLAN.md](./LAUNCH-EXECUTION-PLAN.md)
-- **Integration Help**: Read [RESEARCH-INTEGRATION.md](./RESEARCH-INTEGRATION.md)
+- **Launch Help**: See [LAUNCH-EXECUTION-PLAN.md](getting-started/LAUNCH-EXECUTION-PLAN.md)
+- **Integration Help**: Read [RESEARCH-INTEGRATION.md](community/RESEARCH-INTEGRATION.md)
 
 ---
 
