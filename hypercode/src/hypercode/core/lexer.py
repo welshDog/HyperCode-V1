@@ -240,9 +240,6 @@ class Lexer:
                     # If there's any error in parsing, keep literal as None
                     pass
             elif token_type == TokenType.STRING:
-                # Decode escapes one at a time so source Unicode code points are
-                # preserved. ``unicode_escape`` first encodes the whole string as
-                # UTF-8, which turns e.g. ``Köln`` into mojibake (``KÃ¶ln``).
                 literal = self._decode_string_literal(lexeme[1:-1])
             elif token_type in (TokenType.TRUE, TokenType.FALSE):
                 literal = token_type == TokenType.TRUE
@@ -264,32 +261,23 @@ class Lexer:
 
     @staticmethod
     def _decode_string_literal(value: str) -> str:
-        """Decode escapes without re-encoding the surrounding Unicode text."""
-        escapes = {
-            "a": "\a", "b": "\b", "f": "\f", "n": "\n",
-            "r": "\r", "t": "\t", "v": "\v", "\\": "\\",
-            "'": "'", '"': '"', "0": "\0",
-        }
-        out: List[str] = []
-        i = 0
-        while i < len(value):
-            if value[i] != "\\" or i + 1 >= len(value):
-                out.append(value[i]); i += 1; continue
-            code = value[i + 1]
-            if code in escapes:
-                out.append(escapes[code]); i += 2; continue
-            widths = {"x": 2, "u": 4, "U": 8}
-            width = widths.get(code)
-            if width and i + 1 + width < len(value):
-                digits = value[i + 2:i + 2 + width]
-                if re.fullmatch(r"[0-9a-fA-F]{%d}" % width, digits):
-                    try:
-                        out.append(chr(int(digits, 16))); i += 2 + width; continue
-                    except ValueError:
-                        pass
-            # Keep the old permissive behavior for unknown/malformed escapes.
-            out.append(code); i += 2
-        return "".join(out)
+        """Decode ASCII escapes and leave source Unicode code points intact."""
+        if "\\" not in value:
+            return value
+
+        def decode_ascii(match: re.Match) -> str:
+            part = match.group()
+            # A single backslash before a non-ASCII character is literal.
+            # Keep each complete pair as one escaped backslash.
+            if (len(part) - len(part.rstrip("\\"))) % 2:
+                part += "\\"
+            return part.encode("ascii").decode("unicode_escape")
+
+        try:
+            return re.sub(r"[\x00-\x7f]+", decode_ascii, value)
+        except UnicodeDecodeError:
+            # As before, keep the whole literal if an escape is malformed.
+            return value
 
     def _handle_unknown(self):
         """Handle unknown characters in the source."""
