@@ -240,15 +240,10 @@ class Lexer:
                     # If there's any error in parsing, keep literal as None
                     pass
             elif token_type == TokenType.STRING:
-                # Remove the quotes from the string literal
-                literal = lexeme[1:-1]
-                # Handle escape sequences
-                try:
-                    # Use a simple approach to handle common escape sequences
-                    literal = literal.encode().decode("unicode_escape")
-                except:
-                    # If there's an error in unescaping, keep the original
-                    pass
+                # Decode escapes one at a time so source Unicode code points are
+                # preserved. ``unicode_escape`` first encodes the whole string as
+                # UTF-8, which turns e.g. ``Köln`` into mojibake (``KÃ¶ln``).
+                literal = self._decode_string_literal(lexeme[1:-1])
             elif token_type in (TokenType.TRUE, TokenType.FALSE):
                 literal = token_type == TokenType.TRUE
             elif token_type == TokenType.NIL:
@@ -266,6 +261,35 @@ class Lexer:
 
             # For debugging
             # print(f"Added token: {self.tokens[-1]}")
+
+    @staticmethod
+    def _decode_string_literal(value: str) -> str:
+        """Decode escapes without re-encoding the surrounding Unicode text."""
+        escapes = {
+            "a": "\a", "b": "\b", "f": "\f", "n": "\n",
+            "r": "\r", "t": "\t", "v": "\v", "\\": "\\",
+            "'": "'", '"': '"', "0": "\0",
+        }
+        out: List[str] = []
+        i = 0
+        while i < len(value):
+            if value[i] != "\\" or i + 1 >= len(value):
+                out.append(value[i]); i += 1; continue
+            code = value[i + 1]
+            if code in escapes:
+                out.append(escapes[code]); i += 2; continue
+            widths = {"x": 2, "u": 4, "U": 8}
+            width = widths.get(code)
+            if width and i + 1 + width < len(value):
+                digits = value[i + 2:i + 2 + width]
+                if re.fullmatch(r"[0-9a-fA-F]{%d}" % width, digits):
+                    try:
+                        out.append(chr(int(digits, 16))); i += 2 + width; continue
+                    except ValueError:
+                        pass
+            # Keep the old permissive behavior for unknown/malformed escapes.
+            out.append(code); i += 2
+        return "".join(out)
 
     def _handle_unknown(self):
         """Handle unknown characters in the source."""
