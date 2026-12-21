@@ -4,43 +4,27 @@ Welcome to the HyperCode Showcase! This directory contains projects, demos, and 
 
 ## 📁 Directory Structure
 
-- `sample-apps/` - Complete, functional applications
-- `creative-demos/` - Visual and interactive demonstrations
-- `learning-tools/` - Educational resources and tutorials
-- `assets/` - Shared resources for showcase projects
+- [Sample apps](sample-apps/) include the TaskMaster example.
+- [Creative demos](creative-demos/) include the Fractal Explorer example.
+- [The DuelCode tutorial](duelcode/counter_tutorial.md) walks through a counter example.
 
 ## 🚀 Sample Apps
 
-### 1. TaskMaster
-A neurodivergent-friendly task manager with customizable interfaces.
-- **Key Features**: Visual organization, focus timers, sensory-friendly themes
-- **Difficulty**: Beginner
-- [View Project](sample-apps/taskmaster/)
+### 1. [TaskMaster](sample-apps/taskmaster/)
+Follow a task from creation to completion, then filter the list by priority.
+Start with [the example in `main()`](sample-apps/taskmaster/src/task_manager.hc).
 
-### 2. CodeSketch
-A visual programming playground for HyperCode.
-- **Key Features**: Drag-and-drop blocks, real-time preview, shareable links
-- **Difficulty**: Intermediate
-- [View Project](sample-apps/code-sketch/)
+### 2. CodeSketch (Concept)
+A visual programming playground with drag-and-drop blocks and a live preview.
 
-### 3. MindMap Maker
-Convert your thoughts into interactive visual diagrams.
-- **Key Features**: Keyboard shortcuts, AI suggestions, export options
-- **Difficulty**: Intermediate
-- [View Project](sample-apps/mindmap-maker/)
+### 3. MindMap Maker (Concept)
+A tool for turning ideas into diagrams with keyboard shortcuts and export options.
 
 ## 🎨 Creative Demos
 
 ### 1. [Fractal Explorer](creative-demos/fractal-explorer/)
-Explore infinite mathematical beauty with this interactive fractal visualization.
-- **Tech**: WebGL, Canvas, HyperCode
-- **Features**:
-  - Zoom and pan through infinite fractal landscapes
-  - Multiple fractal types (Mandelbrot, Julia, Burning Ship)
-  - Customizable color schemes
-  - Interactive controls and keyboard shortcuts
-- **Difficulty**: Intermediate
-- [View Demo](creative-demos/fractal-explorer/)
+Explore how the [Mandelbrot renderer](creative-demos/fractal-explorer/fractal.hc)
+maps points on a canvas to colors. The example includes keyboard controls for panning and zooming.
 
 ### 2. Audio Visualizer (Coming Soon)
 Create music-reactive visualizations with code.
@@ -93,8 +77,8 @@ We welcome contributions to the showcase! Here's how you can help:
 3. Create tutorials or learning resources
 4. Report issues or suggest improvements
 
-Please see our [Contribution Guidelines](CONTRIBUTING.md) for details.
+Please see our [Contribution Guidelines](../CONTRIBUTING.md) for details.
 
 ## 📝 License
 
-All showcase projects are licensed under the [MIT License](LICENSE) unless otherwise specified in their respective directories.
+All showcase projects are licensed under the [MIT License](../LICENSE) unless otherwise specified in their respective directories.
