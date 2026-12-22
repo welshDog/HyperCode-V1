@@ -208,7 +208,7 @@ for var i = 0; i < 10; i = i + 1 {
 though we're exploring JIT compilation for performance improvements.
 
 **Q: Can I contribute to HyperCode?** A: Absolutely! Check out our
-[GitHub repository](https://github.com/yourusername/hypercode) for contribution
+[GitHub repository](https://github.com/welshDog/HyperCode-V1) for contribution
 guidelines.
 
 **Q: What's the performance like?** A: While not as fast as compiled languages,
