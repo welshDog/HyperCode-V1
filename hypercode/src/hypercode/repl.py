@@ -30,16 +30,11 @@ def run_repl():
 
 
 def run(source: str):
-    # Lexical analysis
-    lexer = Lexer(source)
-    tokens = lexer.scan_tokens()
-
-    if lexer.errors:
-        for error in lexer.errors:
-            print(
-                f"❌ Lexer Error at line {error.line}:{error.column}: {error.message}"
-            )
+    if not source:
         return
+
+    # The lexer raises SyntaxError before any statements can run.
+    tokens = Lexer(source).tokenize()
 
     # Parsing
     parser = Parser(tokens)
@@ -48,6 +43,20 @@ def run(source: str):
     # Execution
     interpreter = Interpreter()
     interpreter.interpret(statements)
+
+
+def run_file(path: str):
+    try:
+        with open(path, encoding="utf-8") as f:
+            source = f.read()
+    except FileNotFoundError:
+        print(f"Error: File not found at '{path}'")
+        sys.exit(1)
+
+    try:
+        run(source)
+    except SyntaxError as error:
+        sys.exit(f"Lexer error: {error.msg}")
 
 
 def show_help():
@@ -75,9 +84,7 @@ def show_help():
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
-        # Run a file
-        with open(sys.argv[1], "r") as f:
-            run(f.read())
+        run_file(sys.argv[1])
     else:
         # Start REPL
         run_repl()
