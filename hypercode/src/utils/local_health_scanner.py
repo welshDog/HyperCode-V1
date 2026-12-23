@@ -11,7 +11,12 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 # Project configuration
-PROJECT_ROOT = Path(__file__).parent
+# Fix: Use parents[2] to get to the hypercode root directory
+# Path(__file__) is hypercode/src/utils/local_health_scanner.py
+# parents[0] = hypercode/src/utils
+# parents[1] = hypercode/src
+# parents[2] = hypercode
+PROJECT_ROOT = Path(__file__).parents[2]
 SRC_DIR = PROJECT_ROOT / "src"
 DOCS_DIR = PROJECT_ROOT / "docs"
 TEST_DIR = PROJECT_ROOT / "tests"
@@ -31,6 +36,8 @@ class ProjectScanner:
             "test_coverage": 0,
             "errors": [],
         }
+        # Track documented items separately for correct percentage calculation
+        self._documented_count = 0
 
     def scan_project(self) -> Dict:
         """Scan the entire project and return health metrics"""
@@ -42,6 +49,11 @@ class ProjectScanner:
 
     def _scan_directory(self, directory: Path) -> None:
         """Recursively scan a directory for Python files"""
+        # Fix: Provide clear error if directory doesn't exist
+        if not directory.exists():
+            self.metrics["errors"].append(f"Directory not found: {directory}")
+            return
+            
         for item in directory.rglob("*.py"):
             if "__pycache__" in str(item) or ".venv" in str(item):
                 continue
@@ -76,19 +88,16 @@ class ProjectScanner:
 
     def _analyze_ast(self, node) -> None:
         """Analyze Python AST for code quality metrics"""
-        if isinstance(node, ast.FunctionDef):
+        # Fix: Count both FunctionDef and AsyncFunctionDef
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             self.metrics["function_count"] += 1
-            if not ast.get_docstring(node):
-                self.metrics["docstring_coverage"] -= 1
-            else:
-                self.metrics["docstring_coverage"] += 1
+            if ast.get_docstring(node):
+                self._documented_count += 1
 
         elif isinstance(node, ast.ClassDef):
             self.metrics["class_count"] += 1
-            if not ast.get_docstring(node):
-                self.metrics["docstring_coverage"] -= 1
-            else:
-                self.metrics["docstring_coverage"] += 1
+            if ast.get_docstring(node):
+                self._documented_count += 1
 
         # Recurse into child nodes
         for child in ast.iter_child_nodes(node):
@@ -97,7 +106,7 @@ class ProjectScanner:
     def _check_documentation(self) -> None:
         """Check documentation coverage"""
         if not DOCS_DIR.exists():
-            self.metrics["errors"].append("No docs/ directory found")
+            self.metrics["errors"].append(f"No docs/ directory found at {DOCS_DIR}")
             return
 
         # Simple check for README and other key docs
@@ -109,7 +118,7 @@ class ProjectScanner:
     def _check_tests(self) -> None:
         """Check test coverage"""
         if not TEST_DIR.exists():
-            self.metrics["errors"].append("No tests/ directory found")
+            self.metrics["errors"].append(f"No tests/ directory found at {TEST_DIR}")
             return
 
         # Simple test file check
@@ -120,11 +129,10 @@ class ProjectScanner:
     def _calculate_metrics(self) -> None:
         """Calculate final metrics"""
         # Calculate docstring coverage percentage
+        # Fix: Use documented_count / total_items * 100 for correct percentage
         total_items = self.metrics["function_count"] + self.metrics["class_count"]
         if total_items > 0:
-            self.metrics["docstring_coverage"] = max(
-                0, (self.metrics["docstring_coverage"] / total_items) * 100
-            )
+            self.metrics["docstring_coverage"] = (self._documented_count / total_items) * 100
         else:
             self.metrics["docstring_coverage"] = 0
 
