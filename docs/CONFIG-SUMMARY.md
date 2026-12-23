@@ -138,7 +138,7 @@ cat INSTALL.md
 git clone https://github.com/welshDog/hypercode.git
 cd hypercode
 
-# 2. Setup Python
+# 2. Set up Python
 python3 -m venv venv
 source venv/bin/activate
 
@@ -158,14 +158,14 @@ python core/lexer.py
 git clone https://github.com/welshDog/hypercode.git
 cd hypercode
 
-# 2. Setup Python
+# 2. Set up Python
 python3 -m venv venv
 source venv/bin/activate
 
 # 3. Install ALL
 pip install -r requirements-dev.txt
 
-# 4. Setup pre-commit
+# 4. Set up pre-commit
 pip install pre-commit
 pre-commit install
 

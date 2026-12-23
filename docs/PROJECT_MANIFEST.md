@@ -222,7 +222,7 @@ project_root/
 
 ## 🔧 Maintenance Commands
 
-### Setup New Project
+### Set Up a New Project
 ```bash
 # Initialize with structure template
 git clone <template-repo>
@@ -259,7 +259,7 @@ sphinx-build -b html docs/ docs/_build/
 # Install pre-commit
 pip install pre-commit
 
-# Setup hooks
+# Set up hooks
 pre-commit install
 
 # Manual run
