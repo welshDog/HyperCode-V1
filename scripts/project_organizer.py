@@ -145,7 +145,7 @@ class ProjectOrganizer:
             backup_dir.mkdir(parents=True, exist_ok=True)
             self.backup_dir = backup_dir
 
-            # Backup files that will be moved
+            # Back up files that will be moved
             backed_up = 0
             for pattern, target_dir in self.file_mappings.items():
                 for file_path in self.base_dir.glob(pattern):
@@ -154,7 +154,7 @@ class ProjectOrganizer:
                         shutil.copy2(file_path, backup_path)
                         backed_up += 1
 
-            # Backup doc files
+            # Back up doc files
             for category, files in self.docs_structure.items():
                 for doc_file in files:
                     src_path = self.base_dir / doc_file
@@ -299,7 +299,7 @@ class ProjectOrganizer:
 
         report.append("\n[DETAILS]")
 
-        # Add moved files details
+        # Add details about moved files
         if moved_files:
             report.append("\nMOVED FILES:")
             for src, dest in moved_files.items():
@@ -307,7 +307,7 @@ class ProjectOrganizer:
                 dest_name = Path(dest).name
                 report.append(f"  {src_name} -> {dest_name}")
 
-        # Add moved docs details
+        # Add details about moved docs
         if moved_docs:
             report.append("\nMOVED DOCUMENTATION:")
             for src, dest in moved_docs.items():
@@ -434,7 +434,7 @@ def main():
         moved_docs = {}
         skipped_docs = []
 
-        # Create backup if requested
+        # Create a backup if requested
         if args.backup and not args.dry_run:
             organizer.create_backup_of_files()
 

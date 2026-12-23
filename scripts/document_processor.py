@@ -77,7 +77,7 @@ class DocumentProcessor:
 
         try:
             with open(file_path, "r", encoding="utf-8") as f:
-                # Parse frontmatter if exists
+                # Parse frontmatter if it exists
                 post = frontmatter.load(f)
                 content["metadata"] = dict(post.metadata)
                 content["content"] = post.content
