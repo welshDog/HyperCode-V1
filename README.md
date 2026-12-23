@@ -1,3 +1,5 @@
+[English](./README.md) | [简体中文](./README.zh-CN.md)
+
 ![CI](https://github.com/welshDog/HyperCode-V1/actions/workflows/ci.yml/badge.svg)
 
 # HyperCode 🧠⚡
