@@ -181,7 +181,7 @@ pip install pinecone-client weaviate-client milvus
 pip install requests beautifulsoup4 selenium scholarly
 ```
 
-#### 4. Setup Git Hooks
+#### 4. Set Up Git Hooks
 
 ```bash
 # Install pre-commit hooks for code quality
