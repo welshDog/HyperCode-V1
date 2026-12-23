@@ -18,7 +18,7 @@
 **Mission**: Get lexer working
 
 - [ ] Clone repo locally
-- [ ] Setup Python venv
+- [ ] Set up Python venv
 - [ ] Copy `core/lexer.py` code
 - [ ] Run `python core/lexer.py` → should work
 - [ ] Copy `tests/test_lexer.py` code
