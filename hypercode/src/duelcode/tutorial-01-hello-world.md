@@ -15,12 +15,10 @@ By the end of this tutorial, you will:
 ## 📋 Before You Start (Checklist)
 
 - [ ] Python 3.10+ installed
-- [ ] HyperCode repo cloned
-- [ ] Virtual environment activated
-- [ ] `pip install -r requirements.txt` completed
-- [ ] Terminal/Command Prompt open
+- [ ] HyperCode repository cloned
+- [ ] Terminal open in an empty practice folder
 
-**Stuck?** Check [INSTALL.md](INSTALL.md) for setup help.
+**Stuck?** Check [INSTALL.md](../../docs/INSTALL.md) for setup help.
 
 ---
 
@@ -39,7 +37,7 @@ numbers, or results back to you.
 │  ┌──────────────────────────────────┐  │
 │  │ Code:                            │  │
 │  │ .                                │  │
-│  │ (print character)                │  │
+│  │ (cell holds 72)                  │  │
 │  └──────────────────────────────────┘  │
 │            ↓ (execution)                │
 │  ┌──────────────────────────────────┐  │
@@ -63,7 +61,7 @@ keep it **super minimal**:
 
 Think of it like:
 
-1. Write a letter (put char in memory)
+1. Write a letter (put a character in memory)
 2. Put it in an envelope (store it)
 3. Mail it (print it)
 
@@ -71,21 +69,17 @@ Think of it like:
 
 ## Part 2: Let's Code! 💻
 
-### Step 1: Open Your HyperCode File
+### Step 1: Prepare the reference interpreter
 
-**Create a new file** named `hello.hc` in your `examples/` folder:
-
-```bash
-# In terminal:
-cd hypercode/examples
-touch hello.hc
-```
+Open the [HyperCore reference interpreter](../../../scripts/HYPERCORE_INTERPRETER.py).
+The file includes prose. Copy only the first Python code block into `hypercore.py`
+in your practice folder. Save and run the examples in that folder.
 
 **Side-by-Side View:**
 
 | Code Block   | Explanation                                              |
 | ------------ | -------------------------------------------------------- |
-| `++++++++`   | Increment memory cell 8 times → Now it holds value 8     |
+| `++++++++`   | Increment the cell 8 times → It now holds 8              |
 | `++++++++++` | Increment 10 more times → Now it holds 18                |
 | `++++++++++` | Increment 10 more times → Now it holds 28                |
 | `++++++++++` | Increment 10 more times → Now it holds 38                |
@@ -97,49 +91,50 @@ touch hello.hc
 
 ```text
 ┌───┬───┬───┬───┬───┬───┬───┐
-│ 0 │54 │ 0 │ 0 │ 0 │ 0 │ 0 │  ← Current value: 54 (ASCII for '6')
+│54 │ 0 │ 0 │ 0 │ 0 │ 0 │ 0 │  ← Current value: 54 (ASCII for '6')
 └───┴───┴───┴───┴───┴───┴───┘
-      ↑
+  ↑
   Pointer here
-      ↓
-   OUTPUT: "6"
+  ↓
+  OUTPUT: "6"
 ```
 
 **Interactive Demo:**
 
 ```hypercode
-; Let's count to 54 to print "6"
+# Let's count to 54 to print "6"
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
 .
 ```
 
-Copy this into `hello.hc`:
+### Step 2: Write your program
+
+Save this code in `hello.hc`:
 
 ```hypercode
-; HyperCode: Hello World (simplified version)
-; Goal: Print the character "H" (ASCII 72)
+# HyperCode: Hello World (simplified version)
+# Goal: Print the character "H" (ASCII 72)
 
-; Step 1: Set cell to 72
-++++++++++  ; 10
-++++++++++  ; 20
-++++++++++  ; 30
-++++++++++  ; 40
-++++++++++  ; 50
-++++++++++  ; 60
-++++++++++  ; 70
-++          ; 72 ← ASCII value for 'H'
+# Step 1: Set cell to 72
+++++++++++  # 10
+++++++++++  # 20
+++++++++++  # 30
+++++++++++  # 40
+++++++++++  # 50
+++++++++++  # 60
+++++++++++  # 70
+++          # 72 ← ASCII value for 'H'
 
-; Step 2: Print it!
+# Step 2: Print it!
 .
 ```
 
 ### Step 3: Run Your Program
 
-**In terminal:**
+**In the terminal:**
 
 ```bash
-cd hypercode
-python -m core.cli examples/hello.hc
+python -X utf8 hypercore.py hello.hc
 ```
 
 **Expected output:**
@@ -201,14 +196,14 @@ So when you increment to 72 and print, HyperCode converts 72 → 'H' and display
 
 ## Part 4: Challenge Time! 🎯
 
-### Challenge 1: Print Your Name (Medium ⭐⭐)
+### Challenge 1: Print HI (Medium ⭐⭐)
 
 **Goal**: Modify the code to print "HI" instead of just "H"
 
 **Hint**: After printing 'H' (72), you need to:
 
 1. Move to the next cell: `>`
-2. Set it to 73 (ASCII for 'I'): `++++...` (73 times)
+2. Use `+` 73 times to set the cell to 73 (ASCII for 'I').
 3. Print it: `.`
 
 **Try it yourself first!** Then check the solution below.
@@ -217,9 +212,9 @@ So when you increment to 72 and print, HyperCode converts 72 → 'H' and display
 <summary>💡 Solution (Click to reveal)</summary>
 
 ```hypercode
-; Print "HI"
+# Print "HI"
 
-; Set cell 0 to 72 ('H')
+# Set cell 0 to 72 ('H')
 ++++++++++
 ++++++++++
 ++++++++++
@@ -230,10 +225,10 @@ So when you increment to 72 and print, HyperCode converts 72 → 'H' and display
 ++
 .
 
-; Move to cell 1
+# Move to cell 1
 >
 
-; Set cell 1 to 73 ('I')
+# Set cell 1 to 73 ('I')
 ++++++++++
 ++++++++++
 ++++++++++
@@ -245,10 +240,10 @@ So when you increment to 72 and print, HyperCode converts 72 → 'H' and display
 .
 ```
 
-**Run it:**
+Save the solution in `hi.hc` and run it in the same folder.
 
 ```bash
-python -m core.cli examples/hi.hc
+python -X utf8 hypercore.py hi.hc
 ```
 
 **Output:**
@@ -280,10 +275,10 @@ Try building this yourself using three cells!
 | Concept        | HyperCode Operation | Example                    |
 | -------------- | ------------------- | -------------------------- |
 | **Increment**  | `+`                 | `++++` increments by 4     |
-| **Move Right** | `>`                 | `>` moves to next cell     |
-| **Move Left**  | `<`                 | `<` moves to previous cell |
-| **Print**      | `.`                 | `.` outputs current cell   |
-| **Comment**    | `;`                 | `; This is a comment`      |
+| **Move Right** | `>`                 | `>` moves to the next cell |
+| **Move Left**  | `<`                 | `<` moves one cell left    |
+| **Print**      | `.`                 | `.` prints the character   |
+| **Comment**    | `#`                 | `# This is a comment`      |
 
 ### Why This Matters
 
@@ -299,22 +294,23 @@ Try building this yourself using three cells!
 ### ❌ Mistake 1: Forgetting to set the value first
 
 ```hypercode
-; WRONG - prints nothing/garbage
+# A zero cell emits NUL
 .
 ```
 
-**Why**: You can't print if the cell is empty (0). 0 = null character (invisible).
+**Why**: A cell starts at 0. Printing that value emits the invisible NUL character.
 
 ### ✅ Fix: Always increment first
 
 ```hypercode
-; RIGHT - increments to 65 ('A') then prints
+# Set the cell to 65 ('A') and print it
 ++++++++++
 ++++++++++
 ++++++++++
 ++++++++++
 ++++++++++
 ++++++++++
++++++
 .
 ```
 
@@ -323,23 +319,28 @@ Try building this yourself using three cells!
 ### ❌ Mistake 2: Not moving cells before setting new values
 
 ```hypercode
-; WRONG - overwrites the 'H'!
-++++++++++  ; Set to 72
-++++++++++  ; ...
+# Set cell 0 to 72 ('H')
+++++++++++
+++++++++++
+++++++++++
+++++++++++
+++++++++++
+++++++++++
+++++++++++
 ++
-.           ; Prints 'H'
+.           # Prints 'H'
 
-++++++++++  ; Increments cell 0 again!
+++++++++++  # Increments cell 0 again!
 +++
-.           ; Prints something else, not 'I'
+.           # Prints 'U' (85)
 ```
 
-**Why**: You're still on cell 0. You need `>` to move right first.
+**Why**: Adding 13 to cell 0 changes 72 to 85, so you get `HU`. Move right with `>` before setting up the second letter.
 
-### ✅ Fix: Move before setting new cell
+### ✅ Fix: Move before setting the next cell
 
 ```hypercode
-; RIGHT
+# RIGHT
 ++++++++++
 ++++++++++
 ++++++++++
@@ -348,9 +349,9 @@ Try building this yourself using three cells!
 ++++++++++
 ++++++++++
 ++
-.           ; Prints 'H'
+.           # Prints 'H'
 
->           ; MOVE to cell 1!
+>           # MOVE to cell 1!
 
 ++++++++++
 ++++++++++
@@ -360,7 +361,7 @@ Try building this yourself using three cells!
 ++++++++++
 ++++++++++
 +++
-.           ; Prints 'I'
+.           # Prints 'I'
 ```
 
 ---
@@ -369,18 +370,15 @@ Try building this yourself using three cells!
 
 ### Ready to Level Up?
 
-After mastering output, try:
-
-1. **Part 2: Loops** - Repeat operations using `[` and `]`
-2. **Part 3: Input** - Read user input with `,`
-3. **Part 4: Algorithms** - Build actual programs (loops + logic)
+Try printing `HI!` again. Before you run it, predict the value of each cell
+and where the pointer will end up.
 
 ---
 
 ## 📞 Stuck? Questions?
 
 - **Discord**: Ask in #help-beginners
-- **GitHub Issues**: Create an issue with "Tutorial" tag
+- **GitHub Issues**: Open an issue and mention the tutorial
 - **Email**: hello@hypercode.dev
 
 ---
@@ -413,13 +411,13 @@ You've completed HyperCode Tutorial Part 1: Hello World! 🎊
 
 **Progress:**
 
-- ✅ Understand output
-- ✅ Write your first program
-- ✅ Run it successfully
-- ✅ Learned 3 core operations
-- ⏭️ Ready for loops!
+- ✅ Understood how output works
+- ✅ Wrote your first program
+- ✅ Ran it successfully
+- ✅ Learned to move the pointer between cells
+- ⏭️ Ready for variables and memory!
 
-**Next Tutorial**: [Part 2: Loops & Repetition](tutorial-02-loops.md)
+**Next Tutorial**: [Tutorial 02: Variables & Memory](tutorial-02-variables.md)
 
 ---
 
@@ -436,7 +434,7 @@ Congratulations! You've successfully:
 
 - Always initialize memory cells before output
 - Use `>` to move between memory cells
-- Each character requires specific ASCII values
+- Each ASCII character has a specific value
 - Debug by checking memory state
 
 ---
@@ -445,21 +443,17 @@ Congratulations! You've successfully:
 
 Ready to level up? Here's your learning path:
 
-1. **Tutorial 2: Input & Interaction** - Learn to read user input
-2. **Tutorial 3: Loops & Patterns** - Create complex patterns
-3. **Tutorial 4: Math Operations** - Perform calculations
-4. **Tutorial 5: Advanced Techniques** - Master HyperCode
-
-**Recommended next step:** Try Tutorial 2 to learn about user interaction!
+1. [Tutorial 02: Variables & Memory](tutorial-02-variables.md)
+2. [Tutorial 03: Math Operations](tutorial-03-math.md)
 
 ---
 
 ## 📚 See Also
 
-- [HyperCode Language Reference](LANGUAGE-REFERENCE.md)
-- [Troubleshooting Guide](TROUBLESHOOTING.md)
+- [HyperCode Language Reference](../../docs/LANGUAGE_REFERENCE.md)
+- [Troubleshooting Guide](../../docs/TROUBLESHOOTING.md)
 - [Community Discord](https://discord.gg/hypercode)
-- [More Examples](../examples/)
+- [More Examples](../../examples/)
 
 ---
 
