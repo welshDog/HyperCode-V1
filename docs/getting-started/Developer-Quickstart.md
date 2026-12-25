@@ -10,9 +10,9 @@ Build the **React visual programming canvas** for HyperCode's HC-001.
 ## What You're Building
 
 A node-based visual editor where neurodivergent coders can:
-1. Drag nodes onto canvas
+1. Drag nodes onto the canvas
 2. Connect nodes together
-3. See HyperCode text generate in real-time
+3. See HyperCode appear in real time as you connect nodes
 4. Save/load programs
 
 **Example workflow:**
@@ -73,7 +73,7 @@ src/
 npm run dev
 ```
 
-**You're ready when**: App opens in browser at `localhost:5173`
+You're ready when the app opens in your browser at the local URL Vite prints.
 
 ---
 
@@ -106,12 +106,12 @@ npm run dev
 By Dec 8, you should be able to:
 
 ```
-1. Drag node from palette to canvas ✅
+1. Drag a node from the palette onto the canvas ✅
 2. Connect two nodes ✅
 3. See live code output update ✅
 4. Press Ctrl+Z to undo ✅
-5. Save program to localStorage ✅
-6. All tests passing ✅
+5. Save a program to localStorage ✅
+6. Verify that all tests pass ✅
 ```
 
 ---
@@ -120,7 +120,7 @@ By Dec 8, you should be able to:
 
 **Every day:**
 
-1. **Morning** (5 min): Read the daily task in Week-1-Daily-Checklist.md
+1. **Morning** (5 min) — Read the day’s task in the [Week 1 daily checklist](Week-1-Daily-Checklist.md).
 2. **Work** (2-3h): Build the day's task
 3. **Test** (30 min): Run tests, check TypeScript
 4. **Commit** (10 min): `git add . && git commit -m "Day X: [task]"`
@@ -139,7 +139,7 @@ By Dec 8, you should be able to:
 - Run `npx tsc --noEmit` to see all errors
 
 **Problem: Don't know how to implement something**
-- Check Dev-Setup-Guide.md (has code examples)
+- Check the [developer setup guide](Dev-Setup-Guide.md) for code examples.
 - Check reactflow docs: https://reactflow.dev
 - Post in Discord #hc-001-dev
 
@@ -150,10 +150,10 @@ By Dec 8, you should be able to:
 ## Resources Right Here
 
 You have:
-- ✅ Dev-Setup-Guide.md (detailed code)
-- ✅ Week-1-Daily-Checklist.md (day-by-day tasks)
-- ✅ HyperCode-Windsurf.md (why this matters)
-- ✅ HC-001-task-breakdown.md (full context)
+- ✅ [Developer setup guide](Dev-Setup-Guide.md) (detailed code)
+- ✅ [Week 1 daily checklist](Week-1-Daily-Checklist.md) (day-by-day tasks)
+- ✅ [HyperCode design philosophy](../HyperCode-Windsurf.md) (why this matters)
+- ✅ [Weekly task breakdown](#your-weekly-tasks-dec-2-8) (tasks and time estimates)
 
 ---
 
@@ -162,7 +162,7 @@ You have:
 When you have questions, paste into Windsurf:
 
 ```
-"I'm building HC-001 Visual Editor with React + reactflow.
+"I'm building the HC-001 Visual Editor with React + reactflow.
 [Problem description]
 
 Based on the Dev-Setup-Guide.md, how would you solve this?"
@@ -176,12 +176,12 @@ Windsurf will instantly understand the architecture and suggest code.
 
 **Right now:**
 
-1. Run: `npm create vite@latest hypercode-visual -- --template react-ts`
-2. Run: `npm install` (the dependency list)
-3. Run: `npm run dev`
-4. Open `localhost:5173` in browser
-5. See React logo? ✅ You're ready
-6. Jump to Week-1-Daily-Checklist.md Monday tasks
+1. Create the project with `npm create vite@latest hypercode-visual -- --template react-ts`.
+2. Enter the project directory with `cd hypercode-visual`.
+3. Run `npm install` in that directory.
+4. Start the development server with `npm run dev`.
+5. Open the local URL printed by Vite in your browser.
+6. Find Monday’s tasks in the [Week 1 daily checklist](Week-1-Daily-Checklist.md).
 7. Start building
 
 **You have this. 30 minutes to get set up. Then we build.** 💪
@@ -191,7 +191,7 @@ Windsurf will instantly understand the architecture and suggest code.
 ## Questions?
 
 - Discord: #hc-001-dev
-- GitHub: Post issues in HC-001 project
+- Post GitHub issues in the HC-001 project.
 - Slack/Email: Direct message (we'll get back fast)
 
 ---
