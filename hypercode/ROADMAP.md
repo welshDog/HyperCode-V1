@@ -54,7 +54,6 @@
 - [ ] Showcase: "AI Loves HyperCode" blog series
 - **Timeline**: December 2025
 - **Owner**: Looking for volunteer!
-- **Bounty**: $500
 
 ### 2.2: Visual Code Generation
 - [ ] Visual flowchart → HyperCode generation
@@ -62,7 +61,6 @@
 - [ ] Demo: Web-based playground
 - **Timeline**: January 2026
 - **Owner**: TBD
-- **Bounty**: $750
 
 ### 2.3: AI Agent Framework
 - [ ] Build agents that write HyperCode
@@ -70,7 +68,6 @@
 - [ ] Documentation & examples
 - **Timeline**: January 2026
 - **Owner**: TBD
-- **Bounty**: $1,000
 
 ### 📦 Deliverable: v0.3 AI Edition
 **Target Date**: January 31, 2026  
@@ -89,7 +86,6 @@
 - [ ] Debugger integration
 - **Timeline**: Jan - Feb 2026
 - **Owner**: TBD
-- **Bounty**: $800
 
 ### 3.2: Interactive Playground
 - [ ] Web-based editor (no install needed)
@@ -98,7 +94,6 @@
 - [ ] Social coding (remix others' code)
 - **Timeline**: Jan - Feb 2026
 - **Owner**: TBD
-- **Bounty**: $1,000
 
 ### 3.3: Neurodivergent Learning Paths
 - [ ] ADHD learning track (5-min modules)
@@ -107,7 +102,6 @@
 - [ ] Interactive tutorials
 - **Timeline**: Feb - Mar 2026
 - **Owner**: TBD
-- **Bounty**: $500/track
 
 ### 📦 Deliverable: v0.4 Creator Edition
 **Target Date**: March 31, 2026  
@@ -134,7 +128,6 @@
 - [ ] **Type system** (optional typing)
 - [ ] **Error handling** (clear, supportive messages)
 - **Timeline**: April - June 2026
-- **Bounty Range**: $300-$1,000 per feature
 
 ### 4.3: Community Showcase
 - [ ] HyperCode Conference (virtual, June 2026)
@@ -160,7 +153,6 @@
 - [ ] Examples & tutorials
 - **Timeline**: July - Sept 2026
 - **Owner**: Research partnership needed
-- **Bounty**: $2,000+
 
 ### 5.2: DNA Sequence Language 🧬
 - [ ] Biocode syntax for DNA sequences
@@ -169,7 +161,6 @@
 - [ ] Medical/research examples
 - **Timeline**: Aug - Oct 2026
 - **Owner**: Bioinformatics partner needed
-- **Bounty**: $2,000+
 
 ### 5.3: Neural Interface Support 🧠
 - [ ] Direct brain-computer interface syntax
@@ -206,23 +197,9 @@
 
 ---
 
-## 💰 Funding & Bounties
+## 💰 Bounties
 
-### Current Bounty Pool
-- **Available Now**: $5,000 (Phase 1-2 contributions)
-- **Next Wave**: $15,000 (Phase 3-4, pending funding)
-- **Future**: $50,000+ (Phase 5, partnerships)
-
-### Contribution Tiers
-| Bounty | Contribution Type | Time |
-|--------|------------------|------|
-| **$25** | Typo fix, small doc improvement | 5-30 min |
-| **$50** | New example, doc rewrite | 30 min - 2 hrs |
-| **$100** | Bug fix, small feature | 2-4 hrs |
-| **$250** | Medium feature, tool | 1-2 days |
-| **$500-$2,000** | Major feature, integration | 1-2 weeks |
-
-[See active bounties](./BOUNTIES.md)
+Contributions are voluntary and unpaid. The bounty programme is [closed](./BOUNTIES.md).
 
 ---
 
@@ -231,7 +208,6 @@
 ### 1. **Contribute Code**
 - Check [CONTRIBUTING.md](./CONTRIBUTING.md)
 - Pick an issue or suggest new ones
-- Get paid via bounties
 
 ### 2. **Share Your Story**
 - Write about why HyperCode matters to you

@@ -1,5 +1,7 @@
 # 🚀 HOW TO UPDATE YOUR GITHUB REPO WITH THESE FILES
 
+> **Bounties are closed.** The bounty amounts below are old plans, not current offers.
+
 **This is your implementation checklist BROski. Let's make it HAPPEN.**
 
 ---

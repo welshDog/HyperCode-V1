@@ -1,4 +1,7 @@
 # 🚀 HyperCode Brainstorm & Sprint Planning
+
+> **Bounties are closed.** The bounty amounts below are old plans, not current offers.
+
 ## Living Ideation Document for Neurodivergent-First Language
 
 **Last Updated:** December 11, 2025

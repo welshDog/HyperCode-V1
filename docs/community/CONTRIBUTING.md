@@ -7,7 +7,6 @@
 ## Why Contribute? <span role="img" aria-label="target">🎯</span>
 
 - **Your brain works differently.** Help build a tool for minds like yours.
-- **Get paid.** Bounties for contributions (seriously).
 - **Build community.** Join developers who GET IT.
 - **Shape the future.** Your code and documentation shape programming for millions.
 
@@ -38,8 +37,6 @@ We prioritize clear, accessible documentation. Before diving into code, please h
 
 **Where to start**: [GitHub Issues - Good First Issue](https://github.com/welshDog/hypercode/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
-**Bounty**: $25
-
 ---
 
 ### Medium (30 min - 2 hours) <span role="img" aria-label="yellow circle">🟡</span>
@@ -61,8 +58,6 @@ We prioritize clear, accessible documentation. Before diving into code, please h
 
 **Where to start**: [GitHub Issues - Help Wanted](https://github.com/welshDog/hypercode/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
 
-**Bounty**: $50
-
 ---
 
 ### Advanced (2+ hours) <span role="img" aria-label="red circle">🔴</span>
@@ -83,8 +78,6 @@ We prioritize clear, accessible documentation. Before diving into code, please h
 - Write deployment and operations guides
 
 **Where to start**: [GitHub Issues - Good for Contributors](https://github.com/welshDog/hypercode/contribute)
-
-**Bounty**: $100+
 
 ## Development Setup <span role="img" aria-label="tools">🛠️</span>
 
@@ -264,24 +257,9 @@ Error: NameError: 'sum' is not defined
 
 ---
 
-## 💰 Bounty System
+## 💰 Bounties
 
-### How Bounties Work
-
-1. **Issue posted** with bounty amount (usually $25-$500)
-2. **You claim it** by commenting "I'll take this"
-3. **You build it** (with help if needed)
-4. **You submit PR** (when ready)
-5. **We merge it** ✅
-6. **You get paid** (via PayPal/Stripe/Crypto)
-
-### Current Bounties
-
-Check [BOUNTIES.md](./BOUNTIES.md) for active opportunities.
-
-### Create Your Own Bounty
-
-Found an issue? Offer a bounty and we'll build it faster.
+Contributions are voluntary and unpaid. The bounty programme is [closed](./BOUNTIES.md).
 
 ---
 

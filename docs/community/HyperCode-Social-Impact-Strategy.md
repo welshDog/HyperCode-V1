@@ -1,4 +1,7 @@
 # Social Impact and Adoption Strategy for HyperCode
+
+> **Bounties are closed.** The bounty amounts below are old plans, not current offers.
+
 ## Building Inclusive Communities, Enabling Contributions, and Integrating into Global Education
 
 ---
