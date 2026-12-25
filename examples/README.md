@@ -1,100 +1,122 @@
-# 🎨 HyperCode Showcase
+# HyperCode Examples
 
-Welcome to the HyperCode Showcase! This directory contains projects, demos, and learning resources built with HyperCode. These examples demonstrate the power and flexibility of HyperCode for different use cases and skill levels.
+This directory contains three progressive examples that demonstrate HyperCode's syntax and features.
 
-## 📁 Directory Structure
+## 📚 Examples Overview
 
-- `sample-apps/` - Complete, functional applications
-- `creative-demos/` - Visual and interactive demonstrations
-- `learning-tools/` - Educational resources and tutorials
-- `assets/` - Shared resources for showcase projects
+### 1. **01_hello_world.hc** - Introduction
+The simplest possible HyperCode program. Demonstrates the `THINK` command for outputting text.
 
-## 🚀 Sample Apps
+**What you'll learn:**
+- Basic output with `THINK`
+- HyperCode's minimal, clean syntax
 
-### 1. TaskMaster
-A neurodivergent-friendly task manager with customizable interfaces.
-- **Key Features**: Visual organization, focus timers, sensory-friendly themes
-- **Difficulty**: Beginner
-- [View Project](sample-apps/taskmaster/)
+**How to run:**
+```bash
+node examples/01_hello_world.hc
+```
 
-### 2. CodeSketch
-A visual programming playground for HyperCode.
-- **Key Features**: Drag-and-drop blocks, real-time preview, shareable links
-- **Difficulty**: Intermediate
-- [View Project](sample-apps/code-sketch/)
+---
 
-### 3. MindMap Maker
-Convert your thoughts into interactive visual diagrams.
-- **Key Features**: Keyboard shortcuts, AI suggestions, export options
-- **Difficulty**: Intermediate
-- [View Project](sample-apps/mindmap-maker/)
+### 2. **02_variables_and_loops.hc** - Intermediate
+Shows how to work with variables, loops, and flow blocks.
 
-## 🎨 Creative Demos
+**What you'll learn:**
+- Setting variables with `SET ... TO ...`
+- Using loops with `LOOP ... => ...`
+- Chaining commands in `FLOW` blocks
+- The `ECHO` command for repeated output
 
-### 1. [Fractal Explorer](creative-demos/fractal-explorer/)
-Explore infinite mathematical beauty with this interactive fractal visualization.
-- **Tech**: WebGL, Canvas, HyperCode
-- **Features**:
-  - Zoom and pan through infinite fractal landscapes
-  - Multiple fractal types (Mandelbrot, Julia, Burning Ship)
-  - Customizable color schemes
-  - Interactive controls and keyboard shortcuts
-- **Difficulty**: Intermediate
-- [View Demo](creative-demos/fractal-explorer/)
+**How to run:**
+```bash
+node examples/02_variables_and_loops.hc
+```
 
-### 2. Audio Visualizer (Coming Soon)
-Create music-reactive visualizations with code.
-- **Tech**: Web Audio API, Canvas
-- **Planned Features**:
-  - Real-time audio analysis
-  - Custom visual effects
-  - Interactive parameters
+---
 
-### 3. AI Art Generator (Coming Soon)
-Generate art with AI using natural language prompts.
-- **Tech**: Stable Diffusion API, HyperCode
-- **Planned Features**:
-  - Text-to-image generation
-  - Style transfer
-  - Interactive editing
+### 3. **03_fizzbuzz.hc** - Practical Application
+A practical example demonstrating the classic FizzBuzz problem in HyperCode's spatial logic style.
 
-## 📚 Learning Tools
+**What you'll learn:**
+- How HyperCode expresses common programming patterns
+- Spatial logic over sequential thinking
+- Real-world problem solving with HyperCode
 
-### 1. HyperCode Tutor (Coming Soon)
-Interactive tutorials for learning HyperCode.
-- **Topics**: Variables, Functions, Control Flow
-- **Planned Features**:
-  - Interactive code examples
-  - Step-by-step lessons
-  - Progress tracking
+**How to run:**
+```bash
+node examples/03_fizzbuzz.hc
+```
 
-### 2. Code Challenges (Coming Soon)
-Practice problems with automated testing.
-- **Levels**: Beginner to Advanced
-- **Planned Features**:
-  - Multiple difficulty levels
-  - Hints and solutions
-  - Performance metrics
+---
 
-### 3. Visual Debugger (Coming Soon)
-Step through code execution visually.
-- **Features**:
-  - Breakpoints
-  - Watch variables
-  - Call stack visualization
-  - Memory inspection
+## 🚀 Getting Started
 
-## 🤝 Contributing
+If you haven't installed HyperCode yet:
 
-We welcome contributions to the showcase! Here's how you can help:
+```bash
+# Clone the repository
+git clone https://github.com/welshDog/HyperCode-V1.git
+cd HyperCode-V1
 
-1. Add your own HyperCode projects
-2. Improve existing examples
-3. Create tutorials or learning resources
-4. Report issues or suggest improvements
+# Install dependencies
+npm install
 
-Please see our [Contribution Guidelines](CONTRIBUTING.md) for details.
+# Run an example
+node examples/01_hello_world.hc
+```
 
-## 📝 License
+## 📖 Syntax Reference
 
-All showcase projects are licensed under the [MIT License](LICENSE) unless otherwise specified in their respective directories.
+### Basic Commands
+
+- **THINK "message"** - Output a message to the console
+- **ECHO "message"** - Output a message (used in loops)
+- **SET variable TO value** - Assign a value to a variable
+- **LOOP count => command** - Repeat a command multiple times
+- **FLOW [ commands ]** - Chain multiple commands together
+
+### Example Syntax
+
+```hypercode
+# Output
+THINK "Hello, World!"
+
+# Variables
+SET count TO 5
+
+# Loops
+LOOP 3 => ECHO "Repeated message"
+
+# Flow blocks
+FLOW [
+  THINK "Step 1",
+  ECHO "Step 2",
+  THINK "Step 3"
+]
+```
+
+## 🎯 Design Philosophy
+
+These examples demonstrate HyperCode's core principles:
+
+- **Spatial Logic**: Think in connections, not step-by-step procedures
+- **Minimal Noise**: No syntax clutter, just clear intent
+- **Neurodivergent-First**: Designed for how brains actually work
+- **AI-Native**: Built to work seamlessly with AI models
+
+## 📝 Notes
+
+- These examples use the TypeScript-based HyperCode interpreter
+- The syntax is designed to be intuitive and accessible
+- Each example builds on concepts from the previous one
+- Comments start with `#` and explain what each section does
+
+## 🔗 Learn More
+
+- [Main README](../README.md) - Full HyperCode documentation
+- [HyperCode Showcase](../HyperCode%20showcase/README.md) - Additional resources
+- [Contributing Guide](../CONTRIBUTING.md) - How to contribute examples
+
+---
+
+**Happy coding! 🧠⚡**
