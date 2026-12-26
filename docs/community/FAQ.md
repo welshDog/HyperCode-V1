@@ -19,7 +19,7 @@ HyperCode is a programming language specifically designed for neurodivergent dev
 
 ### Is HyperCode production-ready?
 
-HyperCode is currently in active development (Phase 1). The core language features are being implemented and tested. Check the [Development Roadmap](../README.md#development-roadmap) for current status.
+HyperCode is currently in active development (Phase 1). The core language features are being implemented and tested. Check the [Development Roadmap](../roadmaps/ROADMAP.md) for current status.
 
 ---
 
@@ -39,7 +39,7 @@ curl -sSL https://raw.githubusercontent.com/welshDog/hypercode/main/install.sh |
 iwr https://raw.githubusercontent.com/welshDog/hypercode/main/install.ps1 | iex
 ```
 
-See the [Quick Start Guide](../README.md#quick-start) for more details.
+See the [Quick Start Guide](../getting-started/QUICK_START.md) for more details.
 
 ### What are the system requirements?
 
@@ -50,9 +50,9 @@ See the [Quick Start Guide](../README.md#quick-start) for more details.
 
 ### Where can I find tutorials?
 
-- 📖 [Language Overview](LANGUAGE_OVERVIEW.md) - Syntax basics
-- 📚 [Quick Start Guide](../README.md#quick-start)
-- 🎯 [Examples Directory](../examples/) - Sample projects
+- 📖 [Language Overview](../LANGUAGE_OVERVIEW.md) - Syntax basics
+- 📚 [Quick Start Guide](../getting-started/QUICK_START.md)
+- 🎯 [Examples Directory](../../examples/) - Sample projects
 - 💬 [Community Discussions](https://github.com/welshDog/hypercode/discussions)
 
 ---
@@ -125,7 +125,7 @@ Benchmarks will be published in Phase 2.
 
 ### How can I contribute?
 
-We welcome contributions! See our [Contributing Guide](community/CONTRIBUTING.md) for:
+We welcome contributions! See our [Contributing Guide](CONTRIBUTING.md) for:
 - 🐛 Bug reports
 - 💡 Feature suggestions
 - 📝 Documentation improvements
@@ -154,7 +154,7 @@ HyperCode is open source under the **MIT License**. You're free to:
 - ✅ Distribute your changes
 - ✅ Use it in proprietary software
 
-See [LICENSE](../LICENSE) for full details.
+See [LICENSE](../../LICENSE) for full details.
 
 ### Can I use HyperCode for commercial projects?
 
@@ -166,7 +166,7 @@ Yes! HyperCode is MIT-licensed and free for commercial use.
 
 ### What's on the roadmap?
 
-See our [Development Roadmap](../README.md#development-roadmap) for:
+See our [Development Roadmap](../roadmaps/ROADMAP.md) for:
 - ✅ Phase 1: Core language (in progress)
 - 🔄 Phase 2: Tooling & IDE integration
 - 📦 Phase 3: Package ecosystem
