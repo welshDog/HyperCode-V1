@@ -23,5 +23,5 @@ hypercode
 ## Documentation
 
 - [Getting Started](getting-started/installation.md)
-- [Language Reference](reference/syntax.md)
-- [Examples](examples/hello.md)
+- [Language Reference](LANGUAGE_REFERENCE.md)
+- [Examples](LANGUAGE_REFERENCE.md#examples)

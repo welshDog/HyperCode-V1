@@ -17,7 +17,7 @@ pip install hypercode
 
 ```bash
 # Clone the repository
-git clone https://github.com/welshDog/hypercode.git
+git clone https://github.com/welshDog/HyperCode-V1.git hypercode
 cd hypercode
 
 # Install in development mode
@@ -32,5 +32,5 @@ hypercode --version
 
 ## Next Steps
 
-- [Write your first program](first-program.md)
-- [Explore examples](../examples/hello.md)
+- [Write your first program](../TUTORIAL.md#your-first-program)
+- [Explore examples](../LANGUAGE_REFERENCE.md#examples)

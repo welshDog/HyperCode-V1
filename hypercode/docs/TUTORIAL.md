@@ -23,14 +23,14 @@
 1. Clone the HyperCode repository:
 
    ```bash
-   git clone https://github.com/yourusername/hypercode.git
+   git clone https://github.com/welshDog/HyperCode-V1.git hypercode
    cd hypercode
    ```
 
 2. Install dependencies:
 
    ```bash
-   pip install -r requirements.txt
+   pip install -r config/requirements.txt
    ```
 
 3. Verify installation:
@@ -233,7 +233,7 @@ print(`Task completed: ${task.description}`)
 
 2. **Join the Community**
 
-   - [GitHub Discussions](https://github.com/yourusername/hypercode/discussions)
+   - [GitHub Discussions](https://github.com/welshDog/HyperCode-V1/discussions)
    - [Discord Channel](#) (coming soon)
 
 3. **Contribute**

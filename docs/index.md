@@ -32,5 +32,5 @@ DuelCode helps bridge the gap between visual thinking and traditional coding, ma
 ## Documentation
 
 - [Getting Started](getting-started/installation.md)
-- [Language Reference](reference/syntax.md)
-- [Examples](examples/hello.md)
+- [Language Reference](reference/LANGUAGE_REFERENCE.md)
+- [Examples](reference/LANGUAGE_REFERENCE.md#examples)
