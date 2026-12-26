@@ -5,13 +5,12 @@ Analyzes project structure, code quality, and documentation
 """
 
 import ast
-import os
 import re
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict
 
 # Project configuration
-PROJECT_ROOT = Path(__file__).parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SRC_DIR = PROJECT_ROOT / "src"
 DOCS_DIR = PROJECT_ROOT / "docs"
 TEST_DIR = PROJECT_ROOT / "tests"
@@ -76,18 +75,14 @@ class ProjectScanner:
 
     def _analyze_ast(self, node) -> None:
         """Analyze Python AST for code quality metrics"""
-        if isinstance(node, ast.FunctionDef):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             self.metrics["function_count"] += 1
-            if not ast.get_docstring(node):
-                self.metrics["docstring_coverage"] -= 1
-            else:
+            if ast.get_docstring(node):
                 self.metrics["docstring_coverage"] += 1
 
         elif isinstance(node, ast.ClassDef):
             self.metrics["class_count"] += 1
-            if not ast.get_docstring(node):
-                self.metrics["docstring_coverage"] -= 1
-            else:
+            if ast.get_docstring(node):
                 self.metrics["docstring_coverage"] += 1
 
         # Recurse into child nodes
