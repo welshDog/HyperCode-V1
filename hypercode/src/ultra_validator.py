@@ -91,6 +91,7 @@ class DuelCodeUltraValidator:
         self.lines = self.content.split("\n")
         self.results: List[ValidationResult] = []
         self._line_cache: Dict[str, List[Tuple[int, str]]] = {}
+        self._presence_cache: Dict[Tuple[str, ...], bool] = {}
 
     def _add_result(
         self,
@@ -107,13 +108,22 @@ class DuelCodeUltraValidator:
         if pattern in self._line_cache:
             return self._line_cache[pattern]
 
-        matches = []
-        for i, line in enumerate(self.lines, 1):
-            if re.search(pattern, line, re.IGNORECASE):
-                matches.append((i, line))
+        search = re.compile(pattern, re.IGNORECASE).search
+        matches = [(i, line) for i, line in enumerate(self.lines, 1) if search(line)]
 
         self._line_cache[pattern] = matches
         return matches
+
+    def _has_any_pattern(self, patterns: List[str]) -> bool:
+        """Search one line at a time, stopping at the first matching alternative."""
+        if not patterns:
+            return False
+        key = tuple(patterns)
+        if key not in self._presence_cache:
+            # These rules only need a boolean, never line numbers or match counts.
+            search = re.compile("|".join(patterns), re.IGNORECASE).search
+            self._presence_cache[key] = any(map(search, self.lines))
+        return self._presence_cache[key]
 
     def validate_code_blocks_have_language(self) -> None:
         """Validate all code blocks have language specifications."""
@@ -159,7 +169,7 @@ class DuelCodeUltraValidator:
             r"→|←|↑|↓",  # Arrows
         ]
 
-        has_visual = any(self._find_lines(pattern) for pattern in visual_patterns)
+        has_visual = self._has_any_pattern(visual_patterns)
 
         if not has_visual:
             self._add_result(
@@ -180,7 +190,7 @@ class DuelCodeUltraValidator:
             r"\*\*exercise\*\*",
         ]
 
-        has_exercise = any(self._find_lines(pattern) for pattern in exercise_patterns)
+        has_exercise = self._has_any_pattern(exercise_patterns)
 
         if not has_exercise:
             self._add_result(
@@ -201,9 +211,7 @@ class DuelCodeUltraValidator:
             r"###\s+objectives",
         ]
 
-        has_objectives = any(
-            self._find_lines(pattern) for pattern in objective_patterns
-        )
+        has_objectives = self._has_any_pattern(objective_patterns)
 
         if not has_objectives:
             self._add_result(
@@ -222,7 +230,7 @@ class DuelCodeUltraValidator:
             r"prerequisites",
         ]
 
-        has_checklist = any(self._find_lines(pattern) for pattern in checklist_patterns)
+        has_checklist = self._has_any_pattern(checklist_patterns)
 
         if not has_checklist:
             self._add_result(
@@ -243,9 +251,7 @@ class DuelCodeUltraValidator:
             r"###\s+summary",
         ]
 
-        has_conclusion = any(
-            self._find_lines(pattern) for pattern in conclusion_patterns
-        )
+        has_conclusion = self._has_any_pattern(conclusion_patterns)
 
         if not has_conclusion:
             self._add_result(
@@ -266,7 +272,7 @@ class DuelCodeUltraValidator:
             r"###\s+next\s+steps",
         ]
 
-        has_next = any(self._find_lines(pattern) for pattern in next_patterns)
+        has_next = self._has_any_pattern(next_patterns)
 
         if not has_next:
             self._add_result(
@@ -348,7 +354,7 @@ class DuelCodeUltraValidator:
             r"###\s+terminology",
         ]
 
-        has_glossary = any(self._find_lines(pattern) for pattern in glossary_patterns)
+        has_glossary = self._has_any_pattern(glossary_patterns)
 
         if not has_glossary:
             self._add_result(
@@ -368,7 +374,7 @@ class DuelCodeUltraValidator:
             r"###\s+see\s+also",
         ]
 
-        has_see_also = any(self._find_lines(pattern) for pattern in see_also_patterns)
+        has_see_also = self._has_any_pattern(see_also_patterns)
 
         if not has_see_also:
             self._add_result(
@@ -386,13 +392,12 @@ class DuelCodeUltraValidator:
             r"###\s+❓\s+faq",
             r"###\s+faq",
             r"\?\s+",  # Question patterns
+            r"\?\s*$",  # Question headings
         ]
 
-        has_faq = any(self._find_lines(pattern) for pattern in faq_patterns)
+        has_faq = self._has_any_pattern(faq_patterns)
 
-        # Also check for question marks in headings
-        question_headings = self._find_lines(r"\?\s*$")
-        if not has_faq and not question_headings:
+        if not has_faq:
             self._add_result(
                 "Document contains questions. Consider adding an FAQ section",
                 Severity.INFO,
@@ -410,7 +415,7 @@ class DuelCodeUltraValidator:
             r"###\s+acknowledgments?",
         ]
 
-        has_ack = any(self._find_lines(pattern) for pattern in ack_patterns)
+        has_ack = self._has_any_pattern(ack_patterns)
 
         if not has_ack:
             self._add_result(
@@ -449,9 +454,7 @@ class DuelCodeUltraValidator:
             r"\[.*\]\(#.*\)",  # Internal links
         ]
 
-        has_interactive = any(
-            self._find_lines(pattern) for pattern in interactive_patterns
-        )
+        has_interactive = self._has_any_pattern(interactive_patterns)
 
         if not has_interactive:
             self._add_result(
