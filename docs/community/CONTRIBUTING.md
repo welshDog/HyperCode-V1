@@ -35,7 +35,7 @@ We prioritize clear, accessible documentation. Before diving into code, please h
 - Improve code examples in docstrings
 - Add cross-references between related documents
 
-**Where to start**: [GitHub Issues - Good First Issue](https://github.com/welshDog/hypercode/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+**Where to start**: [GitHub Issues - Good First Issue](https://github.com/welshDog/HyperCode-V1/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 ---
 
@@ -56,7 +56,7 @@ We prioritize clear, accessible documentation. Before diving into code, please h
 - Document performance considerations
 - Add accessibility guidelines for UI components
 
-**Where to start**: [GitHub Issues - Help Wanted](https://github.com/welshDog/hypercode/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+**Where to start**: [GitHub Issues - Help Wanted](https://github.com/welshDog/HyperCode-V1/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
 
 ---
 
@@ -77,7 +77,7 @@ We prioritize clear, accessible documentation. Before diving into code, please h
 - Document security best practices
 - Write deployment and operations guides
 
-**Where to start**: [GitHub Issues - Good for Contributors](https://github.com/welshDog/hypercode/contribute)
+**Where to start**: [GitHub Issues - Good for Contributors](https://github.com/welshDog/HyperCode-V1/contribute)
 
 ## Development Setup <span role="img" aria-label="tools">🛠️</span>
 
@@ -85,15 +85,14 @@ We prioritize clear, accessible documentation. Before diving into code, please h
 2. **Clone** your fork:
 
 ```bash
-git clone https://github.com/your-username/hypercode.git
-cd hypercode
+git clone https://github.com/your-username/HyperCode-V1.git
+cd HyperCode-V1
 ```
 
 3. **Install dependencies**:
 
 ```bash
-pip install -r requirements.lock
-pip install -r requirements-dev.lock  # Testing, linting, etc
+python -m pip install -r requirements.lock  # Includes pytest and Black
 ```
 
 ### Step 3: Create a Branch
@@ -267,9 +266,9 @@ Contributions are voluntary and unpaid. The bounty programme is [closed](./BOUNT
 
 ### If You're New to HyperCode
 
--   [HyperCode Syntax](./docs/SYNTAX.md)
--   [Examples](./examples/)
--   [Design Philosophy](./docs/PHILOSOPHY.md)
+-   [HyperCode Syntax](../reference/LANGUAGE_REFERENCE.md)
+-   [Examples](../../examples/)
+-   [Design Philosophy](../reference/DESIGN_PRINCIPLES.md)
 
 ### If You're New to Open Source
 
@@ -278,8 +277,8 @@ Contributions are voluntary and unpaid. The bounty programme is [closed](./BOUNT
 
 ### Getting Help
 
--   **Confused?** [Ask in Discussions](https://github.com/welshDog/hypercode/discussions)
--   **Stuck?** [Create an Issue](https://github.com/welshDog/hypercode/issues)
+-   **Confused?** [Ask in Discussions](https://github.com/welshDog/HyperCode-V1/discussions)
+-   **Stuck?** [Create an Issue](https://github.com/welshDog/HyperCode-V1/issues)
 -   **Want to chat?** [Join Discord](https://discord.gg/hypercode) (coming soon)
 
 ---
