@@ -106,7 +106,7 @@ console.log('✅ Ollama adapter registered');
 ### Step 3: Generate HyperCode (5 minutes)
 
 ```typescript
-// Simple: Use best available plugin
+// Simple: Use the best available plugin
 const generated = await orchestrator.generateWithBestPlugin(
   'Create a function that calculates factorial'
 );
@@ -173,13 +173,13 @@ const resilient = await orchestrator.generateWithFallback(
   'Function to validate email addresses'
 );
 
-console.log('Generated (with automatic fallover):');
+console.log('Generated (with automatic failover):');
 console.log(resilient);
 
 // Behind the scenes:
 // 1. Try OpenAI → fails (quota exceeded)
-// 2. Fallback to Claude → succeeds ✅
-// 3. Return result
+// 2. Fall back to Claude → succeeds ✅
+// 3. Return the result
 ```
 
 ---
@@ -232,7 +232,7 @@ export class MyCustomModelPlugin extends HyperCodePluginBase {
       temperature: 0.7
     });
 
-    // 2. Extract HyperCode from response
+    // 2. Extract HyperCode from the response
     const hypercode = this.extractHyperCode(response.text);
 
     // 3. Validate
@@ -251,7 +251,7 @@ export class MyCustomModelPlugin extends HyperCodePluginBase {
   }
 
   async validate(code: string): Promise<ValidationResult> {
-    // Use HyperCode validator
+    // Use the HyperCode validator
     const validator = new HyperCodeValidator();
     return validator.check(code);
   }
@@ -406,7 +406,7 @@ npm run test:adapters
 # 3. Validate semantic conversion
 npm run test:semantic-conversion
 
-# 4. Run accessibility audit
+# 4. Run an accessibility audit
 npm run test:accessibility
 
 # 5. Performance benchmarks
@@ -437,7 +437,7 @@ const test = await plugin.healthCheck();
 
 ### Issue: "Generated code is not valid HyperCode"
 ```typescript
-// Get detailed validation report
+// Get a detailed validation report
 const report = await orchestrator.validateWithDetails(code);
 
 console.log('Validation Issues:');
@@ -446,13 +446,13 @@ report.errors.forEach(e => {
   console.log(`  Suggestion: ${e.suggestion}`);
 });
 
-// Attempt auto-fix
+// Attempt an auto-fix
 const fixed = await orchestrator.autoFixHyperCode(code);
 ```
 
 ### Issue: "Slow generation / high latency"
 ```typescript
-// Switch to lower-latency model
+// Switch to a lower-latency model
 await orchestrator.generateWithFramework('ollama', {
   model: 'mistral:7b', // Much faster locally
   prompt: 'Your prompt'
@@ -474,7 +474,7 @@ stream.on('chunk', (chunk) => {
 ## 📚 Next Steps
 
 1. **Read the Full Benchmark** - Dive into `HyperCode-AI-Compat-Benchmark.md`
-2. **Explore Plugin Examples** - Check `examples/plugins/` directory
+2. **Explore Plugin Examples** - Check the `examples/plugins/` directory
 3. **Run Integration Tests** - `npm test` to see all adapters in action
 4. **Deploy to Production** - Use the DevOps guide in documentation
 5. **Join the Community** - Contribute your own plugins!
