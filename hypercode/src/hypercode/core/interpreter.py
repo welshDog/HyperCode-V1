@@ -56,6 +56,51 @@ class Environment:
         raise RuntimeError(f"Undefined variable '{name.lexeme}'.")
 
 
+# The Visitor pattern boilerplate
+class Visitor:
+    def visit_Expression(self, stmt: "Expression"):
+        raise NotImplementedError
+
+    def visit_Print(self, stmt: "Print"):
+        raise NotImplementedError
+
+    def visit_Var(self, stmt: "Var"):
+        raise NotImplementedError
+
+    def visit_Block(self, stmt: "Block"):
+        raise NotImplementedError
+
+    def visit_If(self, stmt: "If"):
+        raise NotImplementedError
+
+    def visit_Fun(self, stmt: "Fun"):
+        raise NotImplementedError
+
+    def visit_Return(self, stmt: "Return"):
+        raise NotImplementedError
+
+    def visit_Assign(self, expr: "Assign"):
+        raise NotImplementedError
+
+    def visit_Binary(self, expr: "Binary"):
+        raise NotImplementedError
+
+    def visit_Grouping(self, expr: "Grouping"):
+        raise NotImplementedError
+
+    def visit_Literal(self, expr: "Literal"):
+        raise NotImplementedError
+
+    def visit_Unary(self, expr: "Unary"):
+        raise NotImplementedError
+
+    def visit_Variable(self, expr: "Variable"):
+        raise NotImplementedError
+
+    def visit_Call(self, expr: "Call"):
+        raise NotImplementedError
+
+
 class Interpreter(Visitor):
     def __init__(self):
         self.globals = Environment()
@@ -212,48 +257,3 @@ class Interpreter(Visitor):
 
     def is_callable(self, obj):
         return isinstance(obj, HyperCodeFunction)
-
-
-# The Visitor pattern boilerplate
-class Visitor:
-    def visit_Expression(self, stmt: "Expression"):
-        raise NotImplementedError
-
-    def visit_Print(self, stmt: "Print"):
-        raise NotImplementedError
-
-    def visit_Var(self, stmt: "Var"):
-        raise NotImplementedError
-
-    def visit_Block(self, stmt: "Block"):
-        raise NotImplementedError
-
-    def visit_If(self, stmt: "If"):
-        raise NotImplementedError
-
-    def visit_Fun(self, stmt: "Fun"):
-        raise NotImplementedError
-
-    def visit_Return(self, stmt: "Return"):
-        raise NotImplementedError
-
-    def visit_Assign(self, expr: "Assign"):
-        raise NotImplementedError
-
-    def visit_Binary(self, expr: "Binary"):
-        raise NotImplementedError
-
-    def visit_Grouping(self, expr: "Grouping"):
-        raise NotImplementedError
-
-    def visit_Literal(self, expr: "Literal"):
-        raise NotImplementedError
-
-    def visit_Unary(self, expr: "Unary"):
-        raise NotImplementedError
-
-    def visit_Variable(self, expr: "Variable"):
-        raise NotImplementedError
-
-    def visit_Call(self, expr: "Call"):
-        raise NotImplementedError
