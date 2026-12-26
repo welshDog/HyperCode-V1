@@ -165,20 +165,13 @@ class Lexer:
             if match:
                 value = match.group(0)
 
-                # Update position first for accurate line/column tracking
+                # Emit at the start, even when the token spans several lines.
+                if token_type is not None:
+                    if token_type == TokenType.IDENTIFIER and value in self.KEYWORDS:
+                        token_type = self.KEYWORDS[value]
+                    self._add_token(token_type, value)
+
                 self._update_position(value)
-
-                # Skip tokens with None type (whitespace and comments)
-                if token_type is None:
-                    self.pos = match.end()
-                    return True
-
-                # Special handling for identifiers that might be keywords
-                if token_type == TokenType.IDENTIFIER and value in self.KEYWORDS:
-                    token_type = self.KEYWORDS[value]
-
-                # Add the token
-                self._add_token(token_type, value)
                 self.pos = match.end()
                 return True
 
@@ -186,22 +179,15 @@ class Lexer:
 
     def _update_position(self, text: str) -> None:
         """Update line and column numbers based on the given text."""
-        lines = text.splitlines(keepends=True)
-        if not lines:
-            return
-
-        # Update line and column based on the last line
-        last_line = lines[-1]
-        if "\n" in last_line or "\r" in last_line:
-            # If the last character is a newline, move to the start of the next line
-            self.line += len(lines)
-            self.column = 1
+        # Count CRLF once. Columns are one-based and restart after a line break.
+        if "\r" in text:
+            text = text.replace("\r\n", "\n").replace("\r", "\n")
+        breaks = text.count("\n")
+        if breaks:
+            self.line += breaks
+            self.column = len(text) - text.rfind("\n")
         else:
-            # Otherwise, just update the column
-            self.column += len(last_line)
-
-        # Add any additional newlines from the text
-        self.line += text.count("\n")
+            self.column += len(text)
 
     def _add_token(self, token_type: TokenType, lexeme: str):
         """Add a token to the token list.
@@ -260,7 +246,7 @@ class Lexer:
                     lexeme=lexeme,
                     literal=literal,
                     line=self.line,
-                    column=self.column - len(lexeme),
+                    column=self.column,
                 )
             )
 
