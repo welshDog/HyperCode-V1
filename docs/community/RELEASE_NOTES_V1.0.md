@@ -154,11 +154,11 @@ Welcome to HyperCode!
 
 ### Documentation
 
-- **[Quick Start Guide](docs/QUICK_START.md)** - 5-minute intro
-- **[Tutorial](guides/TUTORIAL.md)** - Step-by-step learning
-- **[Language Reference](reference/LANGUAGE_REFERENCE.md)** - Complete syntax
-- **[API Docs](reference/API_REFERENCE.md)** - Built-in functions
-- **[Best Practices](reference/BEST_PRACTICES.md)** - Write great code
+- **[Quick Start Guide](../getting-started/QUICK_START.md)** - 5-minute intro
+- **[Tutorial](../guides/TUTORIAL.md)** - Step-by-step learning
+- **[Language Reference](../reference/LANGUAGE_REFERENCE.md)** - Complete syntax
+- **[API Docs](../reference/API_REFERENCE.md)** - Built-in functions
+- **[Best Practices](../reference/BEST_PRACTICES.md)** - Write great code
 
 ### Examples
 
@@ -183,7 +183,7 @@ Welcome to HyperCode!
 
 ### Contribute
 
-We welcome contributions! See [CONTRIBUTING.md](community/CONTRIBUTING.md) for guidelines.
+We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 **Good First Issues:** [Issues tagged "good first issue"](https://github.com/welshDog/hypercode/contribute)
 
@@ -238,7 +238,7 @@ HyperCode was inspired by:
 - Advanced type system
 - Plugin ecosystem
 
-**See full roadmap:** [docs/ROADMAP.md](docs/ROADMAP_QUICKSTART.md)
+**See full roadmap:** [Roadmap and quick-start guide](../ROADMAP_QUICKSTART.md)
 
 ---
 
@@ -304,7 +304,7 @@ greet with "World"
 
 HyperCode is released under the **MIT License**.
 
-See [LICENSE](LICENSE) for full text.
+See [LICENSE](../../LICENSE) for full text.
 
 **TL;DR:** Free to use, modify, and distribute. Commercial use allowed. No warranty.
 
@@ -334,7 +334,7 @@ HyperCode is designed for education! If you're teaching programming:
 ### For Contributors
 1. **Pick an issue** - [Good first issues](https://github.com/welshDog/hypercode/contribute)
 2. **Improve docs** - Typos, examples, tutorials
-3. **Add features** - Check [roadmap](docs/ROADMAP_QUICKSTART.md)
+3. **Add features** - Check [roadmap](../ROADMAP_QUICKSTART.md)
 4. **Help others** - Answer questions in Discussions
 
 ---
