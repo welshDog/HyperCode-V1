@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-HyperCode's mission to create a neurodivergent-first programming language requires more than innovative syntax—it demands purposeful community-building, thoughtful contribution pathways, and strategic educational integration. This research synthesizes evidence-based practices from successful open-source projects, inclusive education initiatives, and neurodiversity-centered programs to create a actionable framework for HyperCode's sustainable, equitable growth.
+HyperCode's mission to create a neurodivergent-first programming language requires more than innovative syntax—it demands purposeful community-building, thoughtful contribution pathways, and strategic educational integration. This research synthesizes evidence-based practices from successful open-source projects, inclusive education initiatives, and neurodiversity-centered programs to create an actionable framework for HyperCode's sustainable, equitable growth.
 
 The opportunity is significant: 15-20% of the global population is neurodivergent, with an estimated 1.3 billion people living with disabilities worldwide. Yet programming education and open-source contributions remain dominated by neurotypical frameworks. By centering neurodiversity from day one, HyperCode can unlock latent talent, innovate faster, and build a thriving ecosystem that benefits developers everywhere.
 
@@ -156,7 +156,7 @@ For developers who commit sustained time, create paid roles that don't require e
 - Create neurodiversity design guidelines for the project
 - Requirement: Accessibility knowledge + lived experience with neurodivergence preferred
 
-All roles are renewable annually with option to reduce hours or step down without penalty. Publicly list all paid community roles with names and responsibilities—transparency builds trust.
+All roles are renewable annually with the option to reduce hours or step down without penalty. Publicly list all paid community roles with names and responsibilities—transparency builds trust.
 
 ### 2.2 Contribution Incentive Alignment with HyperCode Values
 
