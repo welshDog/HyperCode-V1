@@ -1,114 +1,61 @@
 # HyperCode NeuroCore Examples
 
-These are fully executable NeuroCore programs demonstrating the specification in practice. Each is neurodivergent-friendly, visually clear, and deterministic.
+Start with the two small programs below. Both use the [NeuroCore reference interpreter](../scripts/HYPERCORE_INTERPRETER.py). Later sections also include sketches and pseudocode.
 
 ---
 
 ## Example 1: Print "H" (ASCII 72)
 
-**File:** `examples/print_H.hypercore`
+Save this block as `print_H.hypercore`. Run it from the repository root with
+`python scripts/HYPERCORE_INTERPRETER.py print_H.hypercore`.
 
-```
+```text
 🧠
-
-# Build 72 and output it
-# Strategy: Use 8 groups of 9, then +0 = 72 total
-++++++++[>++++++++++<-]>++.
-
+# Cell 0 counts the rounds. Cell 1 holds the result.
+++++++++
+[>+++++++++<-]
+>.
 🎯
 ```
 
-**Execution Trace:**
+Each trip through the brackets adds nine to cell 1 and takes one from
+cell 0. The pointer must return to cell 0 before the closing bracket.
+Otherwise the loop would test the growing result.
 
-```
-Before: Tape = [0, 0, ...], DP = 0, IP = 0
-[+] ×8:  Tape = [8, 0, ...], DP = 0
-[]:      Loop starts; Tape[0] = 8 (non-zero), continue
->:       DP = 1
-[+] ×10: Tape = [8, 10, ...], DP = 1
-<:       DP = 0
--:       Tape = [7, 10, ...], DP = 0
-]:       Jump to [; Tape[0] = 7 (non-zero), continue
-         (loop repeats 7 more times...)
-         Final: Tape = [0, 80, ...], DP = 0
-++:      Tape = [2, 80, ...], DP = 0
->:       DP = 1
-.:       chr(80) = 'P' ... WAIT, that's wrong. Let me recalculate.
+| Checkpoint | Cell 0 | Cell 1 | Pointer |
+| --- | ---: | ---: | ---: |
+| Before the loop | 8 | 0 | 0 |
+| After one trip | 7 | 9 | 0 |
+| After four trips | 4 | 36 | 0 |
+| After eight trips | 0 | 72 | 0 |
+| After the final `>` | 0 | 72 | 1 |
 
-Correction: 72 = 8 × 9. Let's do:
-++++++++[>++++++++++<-]>++.
-This gives: 8 copies of 10 = 80, minus the final 8 (via loop closure) = 80, then +2 = 82.
-That's 'R'. Let's use the simpler approach:
-
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.
-(72 times +, then .)
-```
-
-**Simpler Version:**
-
-```
-🧠
-# 72 × '+' for ASCII 72 ('H')
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.
-🎯
-```
+The period prints the character with code 72, **H**. There is no trailing
+newline. If you see **R**, check the arithmetic. Eight groups of ten plus
+two make 82. The loop above uses eight groups of nine.
 
 ---
 
 ## Example 2: Print "Hi"
 
-**File:** `examples/print_Hi.hypercore`
+Save as `print_Hi.hypercore` and run the same command with that filename.
+Keep the 72 you already have. The next character, lowercase **i**, has
+code 105, so the gap is 33.
 
-```
+```text
 🧠
-
-# Print 'H' (72) and 'i' (105)
-# Use nested loops for compactness
-
-# Build 72
-++++++++[>++++++++++<-]>++.
-
-# Clear cell and build 105 ('i')
-[-]>
-++++[<+++++++++++++>-]<+++++.
-
+# The first example leaves the pointer on cell 1.
+++++++++[>+++++++++<-]>.
+# Use the empty cell on the right to count three groups of eleven.
+>+++
+[<+++++++++++>-]
+<.
 🎯
 ```
 
-**Explanation:**
-
-1. First part: Build 72 in cell 0, output it
-   - 8 × (10 × 1) + 2 = 80 + 2 = 82? Let me verify this formula...
-   - Actually: `++++++++` = 8, then `[>++++++++++<-]` = copy 8 copies of 10 to cell 1
-   - Result: cell 0 = 0, cell 1 = 80. Then `>++` = 82 in cell 1. That's 'R', not 'H'.
-   
-   **Corrected approach:**
-   ```
-   # For 72 ('H'):
-   ++++++++++[>+++++++<-]>.
-   # 10 × 7 = 70, then we need +2:
-   ++++++++++[>+++++++<-]>++.
-   ```
-
-2. Second part: Clear and build 105 for 'i'
-   - `[-]` = clear cell 1
-   - `>` = move to cell 2
-   - Build 105 using a fresh cell
-
-**Full Corrected Version:**
-
-```
-🧠
-
-🔄 Print 'H' (ASCII 72)
-++++++++++[>+++++++<-]>++.
-
-🔄 Clear and rebuild for 'i' (ASCII 105)
-[-]
-++++++++++[>++++++++++<-]>+++++.
-
-🎯
-```
+The second loop counts down in cell 2. After each trip, cell 1 holds
+83, then 94, then 105. Only the two periods print anything. The result
+is **Hi**, with the pointer on cell 1.
 
 ---
 
