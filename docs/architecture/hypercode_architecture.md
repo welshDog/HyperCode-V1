@@ -29,7 +29,7 @@ HyperCode is a multi-layered, neurodivergent-first programming language designed
 
 ### 3. SEMANTIC LAYER
 
-- Intent detection: What is programmer trying to do?
+- Intent detection: What is the programmer trying to do?
 - Pattern recognition: Common coding structures
 - AST preparation: For backend interpretation
 - AI context generation: For LLM suggestions
