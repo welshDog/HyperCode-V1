@@ -97,7 +97,7 @@ developers.
 
 ### **Secondary Users**
 
-- **Educational Institutions**: Teaching programming with accessibility focus
+- **Educational Institutions**: Teaching programming with an accessibility focus
 - **Research Organizations**: Studying neurodivergent-friendly interfaces
 - **Open Source Communities**: Building inclusive development tools
 
@@ -155,8 +155,8 @@ npm run compile
 
 ### **Contribution Guidelines**
 
-- Follow the [Code of Conduct](CODE_OF_CONDUCT.md)
-- Read [Contributing Guidelines](community/CONTRIBUTING.md)
+- Follow the [Code of Conduct](../../CODE_OF_CONDUCT.md)
+- Read the [Contributing Guidelines](CONTRIBUTING.md)
 - Check [Issue Templates](/.github/ISSUE_TEMPLATE)
 - Join [Development Discussions](https://github.com/welshDog/hypercode/discussions)
 
