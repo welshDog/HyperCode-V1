@@ -1,6 +1,6 @@
 # 🚀 hypercode
 
-> **🌟 [Our Vision & Mission →](VISION.md)** - Understand the philosophy and future of
+> **🌟 [Our Vision & Mission →](concepts/0-vision.md)** - Understand the philosophy and future of
 > HyperCode
 
 HyperCode: Neurodivergent-First Programming Language with AI Compatibility
@@ -14,25 +14,31 @@ HyperCode: Neurodivergent-First Programming Language with AI Compatibility
 
 ## 🚀 Quick Start
 
-```bash
-# Clone the repository
-git clone https://github.com/welshDog/hypercode.git
-cd hypercode
+Open [hello.hc](../examples/hello.hc) and find this line:
 
-# Set up virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scriptsctivate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the HyperCode REPL
-python -m hypercode
+```text
+var result = (10 + 2) * 3
 ```
+
+Which branch of `if result > 30` does the program take?
+Add 10 and 2 first, then multiply 12 by 3. The result is 36.
+Since 36 is greater than 30, the first branch contains the message `That's a big number!`.
+
+To read the same example locally, use Git from a terminal:
+
+```bash
+git clone https://github.com/welshDog/HyperCode-V1.git
+cd HyperCode-V1
+git show HEAD:examples/hello.hc
+```
+
+This displays the source. You can follow the example without installing Python.
 
 ## 📚 Documentation
 
-Check out our [documentation](docs/README.md) for detailed usage instructions.
+- [Language reference](reference/LANGUAGE_REFERENCE.md)
+- [Python dependencies](../hypercode/requirements.lock) and [CLI entry point](../hypercode/src/hypercode/__main__.py)
+- [Known interpreter startup issue](https://github.com/welshDog/HyperCode-V1/issues/35)
 
 ## 🤝 Contributing
 
@@ -41,7 +47,7 @@ details.
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for
+This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for
 details.
 
 ## ♿ Accessibility Features
@@ -68,5 +74,5 @@ HyperCode is designed with neurodiversity in mind:
 
 ### Getting Help
 
-- [Accessibility Guide](docs/accessibility.md)
+- [Accessibility research and design checklist](NeuroAccessibilityUX.md)
 - Request accommodations via [Discord](https://discord.gg/hypercode)
