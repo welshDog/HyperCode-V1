@@ -87,7 +87,6 @@
 3. Discuss approach in GitHub issue (async)
 4. Submit PR with tests + docs
 5. Accessibility review before merge (1-2 weeks)
-6. Get paid if you're from underfunded community ($50-500 bounties)
 ```
 
 **Good Issue Types:**

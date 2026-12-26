@@ -256,13 +256,8 @@ HyperCode is **neurodivergent-first**, which means **we want YOU**.
 - [GitHub Discussions](https://github.com/welshDog/hypercode/discussions)
 - [Twitter: @HyperCodeLang](https://twitter.com/hypercodelang)
 
-### 🎁 First-Timer Bounties
-We pay neurodivergent developers to contribute:
-- **$25**: Add a working example
-- **$50**: Fix a bug or improve docs
-- **$100+**: Build a feature
-
-[View Bounties](./BOUNTIES.md)
+### 🎁 Bounties
+Contributions are voluntary and unpaid. The bounty programme is [closed](./BOUNTIES.md).
 
 ---
 

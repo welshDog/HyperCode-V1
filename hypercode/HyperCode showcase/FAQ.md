@@ -249,8 +249,7 @@ lock-in.
 
 ### Can I get paid to work on HyperCode?
 
-**Possibly.** Currently, all work is voluntary. As HyperCode grows, we're exploring
-grants and sponsorships to compensate contributors. Let us know if you're interested!
+**Not at the moment.** All work is voluntary, and the bounty programme is closed.
 
 ---
 

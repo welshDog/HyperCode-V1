@@ -5,7 +5,7 @@ Resources for HyperCode contributors and community members.
 ## Getting Involved
 
 - [Contributing Guidelines](community/CONTRIBUTING.md) - How to contribute
-- [Bounties](BOUNTIES.md) - Earn rewards for contributions
+- [Bounties](BOUNTIES.md) - Closed
 - [FAQ](community/FAQ.md) - Common questions
 
 ## Project Information
