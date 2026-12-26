@@ -222,3 +222,4 @@ hypercode_metrics.db
 __pycache__/
 scan_results.txt
 hypercode_backup_20251205_183301/
+.aider*
