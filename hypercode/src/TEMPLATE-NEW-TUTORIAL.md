@@ -36,7 +36,7 @@ By the end of this tutorial, you'll understand:
 
 ### 📊 Visual Representation
 
-```
+```ascii
 [ASCII Art/Diagram/Flowchart]
 [Description of what the visual represents]
 ```
@@ -65,7 +65,7 @@ By the end of this tutorial, you'll understand:
 
 **Expected Output**:
 
-```
+```text
 [Expected output here]
 ```
 
