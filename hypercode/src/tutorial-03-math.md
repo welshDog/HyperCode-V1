@@ -11,14 +11,16 @@ By the end of this tutorial, you will:
 
 ---
 
-## 📋 Prerequisites & Checklist
+## 📋 Before You Start
 
-- [ ] Completed Tutorial 01: Hello World
-- [ ] Completed Tutorial 02: Variables & Memory
-- [ ] Understand basic math concepts
-- [ ] Have HyperCode environment ready
+- [ ] Review [Tutorial 01](tutorial-01-hello-world.md).
+- [ ] Complete Tutorial 02 on variables and memory.
+- [ ] Understand basic math concepts.
+- [ ] Have the HyperCode repository ready.
 
-**Stuck?** Check [Tutorial 02](tutorial-02-variables.md) for variable basics.
+Try one example at a time in a scratch file. In the [Tutorial 02](tutorial-02-variables.md)
+syntax check, change `variables.hc` to your file name. The check lists statements.
+Use the worked results below to check your math.
 
 ---
 
@@ -29,7 +31,7 @@ By the end of this tutorial, you will:
 **Key Points:**
 
 - HyperCode supports +, -, \*, / operators
-- Operations follow order of operations
+- Multiplication and division take precedence over addition and subtraction
 - Results can be stored in variables
 
 ### 📊 Visual Representation
@@ -41,7 +43,7 @@ By the end of this tutorial, you will:
 │  5 + 3  ──►  8                          │
 │  10 - 4 ──►  6                          │
 │  7 * 2  ──►  14                         │
-│  15 / 3 ──►  5                          │
+│  15 / 3 ──►  5.0                        │
 │                                         │
 │  Calculate → Store → Output             │
 └─────────────────────────────────────────┘
@@ -56,15 +58,15 @@ By the end of this tutorial, you will:
 **Adding numbers is simple with the + operator.**
 
 ```hypercode
-; Basic addition
-result = 5 + 3
-H result
+// Basic addition
+var result = 5 + 3;
+print(result);
 ```
 
 **What this does:**
 
 - Calculates 5 + 3
-- Stores result (8) in 'result' variable
+- Stores the result (8) in the variable `result`
 - Outputs the value
 
 ### Step 2: All Operations
@@ -72,21 +74,21 @@ H result
 **Try all basic math operations.**
 
 ```hypercode
-; Addition
-sum = 10 + 5
-H sum
+// Addition
+var sum = 10 + 5;
+print(sum);
 
-; Subtraction
-diff = 20 - 8
-H diff
+// Subtraction
+var diff = 20 - 8;
+print(diff);
 
-; Multiplication
-prod = 6 * 7
-H prod
+// Multiplication
+var prod = 6 * 7;
+print(prod);
 
-; Division
-quot = 100 / 4
-H quot
+// Division
+var quot = 100 / 4;
+print(quot);
 ```
 
 **Expected output:**
@@ -95,8 +97,10 @@ H quot
 15
 12
 42
-25
+25.0
 ```
+
+Division returns a floating-point number, so `100 / 4` prints `25.0`.
 
 ---
 
@@ -105,30 +109,30 @@ H quot
 ### 🔄 Interactive Demo
 
 <details>
-<summary>Click to expand interactive example</summary>
+<summary>Click to expand the interactive example</summary>
 
 ```hypercode
-; Store initial values
-x = 10
-y = 3
+// Store initial values
+var x = 10;
+var y = 3;
 
-; Multiple operations
-result1 = x + y
-result2 = x * y
-result3 = x / y
+// Multiple operations
+var result1 = x + y;
+var result2 = x * y;
+var result3 = x / y;
 
-; Show all results
-H "Results:"
-H result1
-H result2
-H result3
+// Show all results
+print("Results:");
+print(result1);
+print(result2);
+print(result3);
 ```
 
 **Try it yourself:**
 
-1. Change x and y values
-2. Add more operations
-3. Mix operations in one line
+1. Change the values of `x` and `y`. Keep `y` nonzero.
+2. Add more operations.
+3. Mix operations in one line.
 
 </details>
 
@@ -138,24 +142,28 @@ H result3
 
 ### ❌ Common Mistake 1
 
-**Problem:** Forgetting order of operations
+**Problem:** Forgetting the order of operations
+
+Suppose you want to add 2 and 3 first, then multiply the sum by 4.
 
 ```hypercode
-; WRONG - might give unexpected result
-result = 2 + 3 * 4
-H result
+// This gives an unexpected result if you wanted 20.
+var result = 2 + 3 * 4;
+print(result);
 ```
 
-**Why it fails:** Multiplication happens before addition (3\*4=12, then 2+12=14)
+**Why it prints 14**
+
+The program multiplies `3 * 4` first, then adds 2 to 12.
 
 ### ✅ Fix 1
 
-**Solution:** Use parentheses to control order
+Use parentheses to add first.
 
 ```hypercode
-; RIGHT - clear order of operations
-result = (2 + 3) * 4
-H result
+// The sum is 5, so this prints 20.
+var result = (2 + 3) * 4;
+print(result);
 ```
 
 ---
@@ -172,16 +180,16 @@ H result
 <summary>Solution</summary>
 
 ```hypercode
-; Store numbers
-num1 = 15
-num2 = 27
+// Store numbers
+var num1 = 15;
+var num2 = 27;
 
-; Add them
-total = num1 + num2
+// Add them
+var total = num1 + num2;
 
-; Show result
-H "Sum:"
-H total
+// Show result
+print("Sum:");
+print(total);
 ```
 
 </details>
@@ -196,19 +204,19 @@ H total
 <summary>Solution</summary>
 
 ```hypercode
-; Store numbers
-n1 = 10
-n2 = 20
-n3 = 30
-n4 = 40
+// Store numbers
+var n1 = 10;
+var n2 = 20;
+var n3 = 30;
+var n4 = 40;
 
-; Calculate average
-sum = n1 + n2 + n3 + n4
-avg = sum / 4
+// Calculate average
+var sum = n1 + n2 + n3 + n4;
+var avg = sum / 4;
 
-; Show result
-H "Average:"
-H avg
+// Show result
+print("Average:");
+print(avg);
 ```
 
 </details>
@@ -217,23 +225,25 @@ H avg
 
 **Goal**: Convert Celsius to Fahrenheit (F = C \* 9/5 + 32)
 
-**Hint**: Be careful with order of operations!
+**Hint**
+
+Add 32 after the division.
 
 <details>
 <summary>Solution</summary>
 
 ```hypercode
-; Store Celsius temperature
-celsius = 25
+// Store Celsius temperature
+var celsius = 25;
 
-; Convert to Fahrenheit
-fahrenheit = (celsius * 9) / 5 + 32
+// Convert to Fahrenheit
+var fahrenheit = (celsius * 9) / 5 + 32;
 
-; Show both
-H "Celsius:"
-H celsius
-H "Fahrenheit:"
-H fahrenheit
+// Show both
+print("Celsius:");
+print(celsius);
+print("Fahrenheit:");
+print(fahrenheit);
 ```
 
 </details>
@@ -245,7 +255,7 @@ H fahrenheit
 Congratulations! You've successfully:
 
 - Learned all basic math operations
-- Understood order of operations
+- Used the order of operations to predict a result
 - Created calculator programs
 - Combined math with variables
 
@@ -260,23 +270,10 @@ Congratulations! You've successfully:
 
 ## 🚀 What's Next?
 
-Ready to level up? Here's your learning path:
+Change the temperature example to `0` and then `100` degrees Celsius.
+Check your answers against `32.0` and `212.0` degrees Fahrenheit.
 
-1. **Tutorial 04: Loops & Repetition** - Learn to repeat actions
-2. **Tutorial 05: Conditional Logic** - Make decisions in code
-3. **Tutorial 06: Functions** - Create reusable code blocks
-
-**Recommended next step:** Try [Tutorial 04: Loops](tutorial-04-loops.md) to learn about
-repetition!
-
----
-
-## 📚 See Also
-
-- [Math Operations Reference](math-ref.md)
-- [Variable Guide](variables-guide.md)
-- [Order of Operations Cheat Sheet](order-of-ops.md)
-- [HyperCode Community Forum](https://forum.hypercode.dev)
+For a refresher on storing values, revisit [Tutorial 02](tutorial-02-variables.md).
 
 ---
 
@@ -292,14 +289,17 @@ repetition!
 
 ## ❓ FAQ
 
-**Q: Can I do complex math like square roots?** A: Basic HyperCode supports simple
-arithmetic. Advanced math functions are covered in Tutorial 15.
+**Why does the temperature converter print `77.0`?**
 
-**Q: What happens if I divide by zero?** A: HyperCode will show an error. Always check
-your divisor isn't zero!
+Multiplying 25 by 9 gives 225. Dividing by 5 gives `45.0`. Adding 32 gives `77.0`.
 
-**Q: Can I mix text and numbers?** A: Not directly. Numbers and text are different
-types. We'll cover type conversion in Tutorial 08.
+**What happens if I divide by zero?**
+
+The interpreter reports a division error. Check that the divisor is nonzero.
+
+**How can I display text and numbers together?**
+
+Use separate `print` statements for a label and its value, as in the calculator examples.
 
 ---
 
