@@ -11,11 +11,11 @@ Documentation for HyperCode's AI capabilities and integrations.
 
 ## Guides
 
-- [AI Integration Guide](guides/AI_INTEGRATION_GUIDE.md)
+- [AI Integration Guide](../guides/AI_INTEGRATION_GUIDE.md)
 - [AI Compatibility](AI_COMPAT.md)
 - [DuelCore Deep Dive](AI_DUELCORE_DEEP_DIVE.md)
 
 ## Development
 
-- [AI Optimization Roadmap](roadmaps/ROADMAP.md)
+- [AI Optimization Roadmap](../roadmaps/ROADMAP.md)
 - [AI Upgrade Tasks](AI_UPGRADE_TASKS.md)

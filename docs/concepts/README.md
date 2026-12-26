@@ -12,4 +12,4 @@ Deep dives into HyperCode's design philosophy and architecture.
 ## Related
 
 - [Roadmap](../roadmaps/1-roadmap.md) - Upcoming features and milestones
-- [Architecture](architecture/ARCHITECTURE.md) - System design overview
+- [Architecture](../architecture/ARCHITECTURE.md) - System design overview

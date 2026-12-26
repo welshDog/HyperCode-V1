@@ -4,7 +4,7 @@ Technical documentation of HyperCode's architecture and design decisions.
 
 ## Overview
 
-- [Architecture Overview](architecture/ARCHITECTURE.md) - High-level system design
+- [Architecture Overview](ARCHITECTURE.md) - High-level system design
 - [Implementation Guide](HyperCode_Implementation_Guide.md)
 - [Knowledge Base Architecture](knowledge-base-architecture.md)
 
@@ -18,4 +18,4 @@ Technical documentation of HyperCode's architecture and design decisions.
 ## Related
 
 - [Core Concepts](../concepts/0-vision.md)
-- [API Reference](reference/API_REFERENCE.md)
+- [API Reference](../reference/API_REFERENCE.md)

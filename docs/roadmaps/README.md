@@ -11,8 +11,8 @@ Planning and tracking for HyperCode's development.
 ## Long-Term Planning
 
 - [V3 Build Blueprint](HyperCode_V3_Build_Blueprint.md)
-- [AI Optimization Roadmap](roadmaps/ROADMAP.md)
+- [AI Optimization Roadmap](ROADMAP.md)
 
 ## Contributing
 
-See something you'd like to work on? Check our [contributing guidelines](community/CONTRIBUTING.md).
+See something you'd like to work on? Check our [contributing guidelines](../community/CONTRIBUTING.md).
