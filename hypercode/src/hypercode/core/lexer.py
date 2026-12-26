@@ -39,6 +39,19 @@ class LexerError(Exception):
         super().__init__(f"{message} at line {line}, column {column}")
 
 
+def _compile_scanner(patterns):
+    """Keep rule priority by trying the built-in alternatives left to right."""
+    alternatives = []
+    kinds = {}
+    for index, (kind, pattern) in enumerate(patterns):
+        name = f"rule_{index}"
+        # Wrap the whole rule, including its internal alternatives. The
+        # outer group closes last even when a number captures an exponent.
+        alternatives.append(f"(?P<{name}>{pattern.pattern})")
+        kinds[name] = kind
+    return re.compile("|".join(alternatives)), kinds
+
+
 class Lexer:
     """
     Lexical analyzer for the HyperCode language.
@@ -89,7 +102,13 @@ class Lexer:
         # Numbers (handle integers, decimals, and scientific notation)
         (
             TokenType.NUMBER,
-            r"\d+(?:_?\d+)*\.\d+([eE][+-]?\d+)?|\d+(?:_?\d+)*[eE][+-]?\d+|\.\d+([eE][+-]?\d+)?|0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO]?[0-7_]+|\d+(?:_?\d+)*",
+            # A second run of digits needs an underscore separator. Without
+            # one, the first \d+ already covers the entire run.
+            r"\d+(?:_\d+)*\.\d+([eE][+-]?\d+)?"
+            r"|\d+(?:_\d+)*[eE][+-]?\d+"
+            r"|\.\d+([eE][+-]?\d+)?"
+            r"|0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO]?[0-7_]+"
+            r"|\d+(?:_\d+)*",
         ),
         # Punctuation
         (TokenType.LPAREN, r"\("),
@@ -106,6 +125,12 @@ class Lexer:
         (TokenType.IDENTIFIER, r"[a-zA-Z_]\w*"),
     ]
 
+    # Only combine the built-in rules. Custom compiled patterns can have
+    # their own flags and backreferences, which must stay independent.
+    _DEFAULT_RULES = tuple(TOKENS)
+    _DEFAULT_PATTERNS = tuple((kind, re.compile(expr)) for kind, expr in TOKENS)
+    _SCANNER, _KINDS = _compile_scanner(_DEFAULT_PATTERNS)
+
     def __init__(self, source: str = ""):
         """Initialize the lexer with source code.
 
@@ -118,10 +143,13 @@ class Lexer:
         self.column = 1
         self.source = source
 
-        # Compile regex patterns
-        self.token_patterns: List[Tuple[TokenType, Pattern]] = []
-        for token_type, pattern in self.TOKENS:
-            self.token_patterns.append((token_type, re.compile(pattern)))
+        self.token_patterns: List[Tuple[Optional[TokenType], Pattern]]
+        # A subclass may compose rules with a one-shot iterator.
+        rules = tuple(self.TOKENS)
+        if rules == self._DEFAULT_RULES:
+            self.token_patterns = list(self._DEFAULT_PATTERNS)
+        else:
+            self.token_patterns = [(kind, re.compile(expr)) for kind, expr in rules]
 
     def tokenize(self, source: Optional[str] = None) -> List[Token]:
         """
@@ -149,40 +177,37 @@ class Lexer:
         self.column = 1
         self.tokens = []
 
+        use_defaults = (
+            isinstance(self.token_patterns, list)
+            and tuple(self.token_patterns) == self._DEFAULT_PATTERNS
+        )
         while self.pos < len(self.source):
-            if not self._match_patterns():
-                # Handle unknown characters
+            if use_defaults:
+                match = self._SCANNER.match(self.source, self.pos)
+                token_type = self._KINDS[match.lastgroup] if match else None
+            else:
+                token_type, match = self._match_custom()
+            if match is None:
                 self._handle_unknown()
+                continue
 
-        # Add EOF token
+            value = match.group(0)
+            self._update_position(value)
+            if token_type is not None:  # Skip whitespace and comments
+                if token_type == TokenType.IDENTIFIER:
+                    token_type = self.KEYWORDS.get(value, token_type)
+                self._add_token(token_type, value)
+            self.pos = match.end()
+
         self._add_token(TokenType.EOF, "")
         return self.tokens
 
-    def _match_patterns(self) -> bool:
-        """Try to match the current position against all token patterns."""
-        for token_type, pattern in self.token_patterns:
+    def _match_custom(self):
+        for kind, pattern in self.token_patterns:
             match = pattern.match(self.source, self.pos)
-            if match:
-                value = match.group(0)
-
-                # Update position first for accurate line/column tracking
-                self._update_position(value)
-
-                # Skip tokens with None type (whitespace and comments)
-                if token_type is None:
-                    self.pos = match.end()
-                    return True
-
-                # Special handling for identifiers that might be keywords
-                if token_type == TokenType.IDENTIFIER and value in self.KEYWORDS:
-                    token_type = self.KEYWORDS[value]
-
-                # Add the token
-                self._add_token(token_type, value)
-                self.pos = match.end()
-                return True
-
-        return False
+            if match is not None:
+                return kind, match
+        return None, None
 
     def _update_position(self, text: str) -> None:
         """Update line and column numbers based on the given text."""
