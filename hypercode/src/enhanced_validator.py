@@ -119,7 +119,8 @@ class DuelCodeEnhancedValidator:
             if line.startswith("```"):
                 if not in_code_block and not line[3:].strip():
                     self._add_result(
-                        "Code block is missing a language specification",
+                        "This code block needs a language. Add it to the opening "
+                        "fence, for example ```python.",
                         Severity.ERROR,
                         i,
                     )
@@ -149,48 +150,55 @@ class DuelCodeEnhancedValidator:
                 0,
             )
 
+    def _check_task_list(self, heading: str, start: Optional[int], example: str) -> None:
+        """Count tasks in this section only, ignoring example code."""
+        if start is None:
+            self._add_result(
+                f"Add the heading '## {heading}' with at least 3 items. "
+                f"Start with a line like '{example}'.",
+                Severity.ERROR,
+            )
+            return
+
+        count = 0
+        in_code = False
+        for line in self.lines[start + 1 :]:
+            if line.startswith("```"):
+                in_code = not in_code
+            elif not in_code:
+                if re.match(r"^#{1,2}\s", line):
+                    break
+                if re.match(r"^-\s+(?:\[[ xX]\]|✅)\s+\S", line):
+                    count += 1
+                    if count == 3:
+                        return
+
+        remaining = 3 - count
+        noun = "item" if remaining == 1 else "items"
+        self._add_result(
+            f"{heading} has {count} of 3 items. Add {remaining} more {noun}. "
+            f"Try '{example}'.",
+            Severity.WARNING,
+            start,
+        )
+
     def validate_has_learning_objectives(self) -> None:
         """Ensure learning objectives are present and well-formed."""
         objectives = self._find_lines(r"^## 🎯 Learning Objective")
-        if not objectives:
-            self._add_result("Missing Learning Objectives section", Severity.ERROR, 0)
-            return
-
-        # Check for at least 3 learning objectives
-        start_line = objectives[0][0]
-        objectives_count = 0
-        for i in range(start_line, min(start_line + 20, len(self.lines))):
-            if re.match(r"^- \[ \]", self.lines[i]):
-                objectives_count += 1
-
-        if objectives_count < 3:
-            self._add_result(
-                f"Learning Objectives should have at least 3 items "
-                f"(found {objectives_count})",
-                Severity.WARNING,
-                start_line,
-            )
+        self._check_task_list(
+            "🎯 Learning Objectives",
+            objectives[0][0] if objectives else None,
+            "- [ ] Run your first program",
+        )
 
     def validate_has_checklist(self) -> None:
         """Ensure a checklist is present and has items."""
         checklist = self._find_lines(r"^## 📋 Before You Start")
-        if not checklist:
-            self._add_result("Missing 'Before You Start' checklist", Severity.ERROR, 0)
-            return
-
-        # Check for checklist items
-        start_line = checklist[0][0]
-        checklist_items = 0
-        for i in range(start_line, min(start_line + 20, len(self.lines))):
-            if re.match(r"^- \[ \]", self.lines[i]):
-                checklist_items += 1
-
-        if checklist_items < 3:
-            self._add_result(
-                f"Checklist should have at least 3 items (found {checklist_items})",
-                Severity.WARNING,
-                start_line,
-            )
+        self._check_task_list(
+            "📋 Before You Start",
+            checklist[0][0] if checklist else None,
+            "- [ ] Install Python",
+        )
 
     def validate_has_conclusion(self) -> None:
         """Ensure the document has a conclusion section."""
@@ -242,7 +250,8 @@ class DuelCodeEnhancedValidator:
         for line_num, line in lines:
             if len(line) > 100:  # 100 character line length limit
                 self._add_result(
-                    "Line exceeds 100 characters (consider breaking it up)",
+                    f"This line has {len(line)} characters. Split it into "
+                    "shorter lines of up to 100 characters each.",
                     Severity.WARNING,
                     line_num,
                 )
@@ -398,7 +407,8 @@ def print_validation_results(results: List[ValidationResult]) -> None:
         print("=" * (len(severity.name) + 10))
 
         for result in results:
-            location = f"line {result.line}" if result.line is not None else "document"
+            # Result indices address self.lines. Editors number lines from one.
+            location = "document" if result.line is None else f"line {result.line + 1}"
             if result.col is not None:
                 location += f":{result.col}"
             print(f"• {result.message} (at {location})")
