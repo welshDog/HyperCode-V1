@@ -1,63 +1,30 @@
 # 🎯 TaskMaster - A Neurodivergent-Friendly Task Manager
 
-TaskMaster is a task management application built with HyperCode, designed with neurodivergent users in mind. It provides a flexible, sensory-friendly interface for managing tasks and maintaining focus.
-
-## ✨ Features
-
-- **Multiple Views**: List, board, and calendar views
-- **Focus Mode**: Distraction-free task focus
-- **Sensory Settings**: Adjustable colors, fonts, and animations
-- **AI Integration**: Smart task suggestions and organization
-- **Reminders & Alerts**: Customizable notifications
+TaskMaster is a short example of how to create, complete, and filter tasks.
+All the code is in [`src/task_manager.hc`](src/task_manager.hc).
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- HyperCode Runtime (v1.0.0 or later)
-- Node.js (for development)
+From the root of your HyperCode checkout, open the example directory.
 
-### Installation
-```bash
-# Clone the repository
-git clone https://github.com/welshDog/hypercode.git
-cd hypercode/showcase/sample-apps/taskmaster
-
-# Install dependencies
-npm install
-
-# Start the development server
-npm run dev
+```sh
+cd examples/sample-apps/taskmaster
 ```
 
-## 🛠️ Development
+Read `main()` at the end of `src/task_manager.hc` first. This directory has no
+`package.json`, so you can follow the example without installing npm packages.
 
-### Project Structure
-```
-taskmaster/
-├── src/           # Source code
-│   ├── components/  # UI components
-│   ├── lib/         # Utility functions
-│   └── styles/      # Styling
-├── docs/          # Documentation
-└── tests/         # Test files
-```
+## 🔎 Follow a Task
 
-### Available Scripts
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm test` - Run tests
-- `npm run lint` - Lint code
-
-## 📚 Documentation
-
-- [API Reference](docs/API.md)
-- [Theming Guide](docs/THEMING.md)
-- [Contributing](CONTRIBUTING.md)
+1. `main()` calls `addTask` three times. The first task, **Learn HyperCode**, has high priority.
+2. `completeTask` marks that task as complete using its ID.
+3. `getTasksByPriority('high')` still includes **Learn HyperCode** because it
+   checks only the priority. Completing a task leaves its priority unchanged.
 
 ## 🤝 Contributing
 
-We welcome contributions! Please read our [Contributing Guide](CONTRIBUTING.md) to get started.
+We welcome contributions! Please read our [Contributing Guide](../../../CONTRIBUTING.md) to get started.
 
 ## 📄 License
 
-This project is [MIT licensed](LICENSE).
+This project is [MIT licensed](../../../LICENSE).

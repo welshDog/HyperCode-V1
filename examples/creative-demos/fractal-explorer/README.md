@@ -1,69 +1,40 @@
 # 🌀 HyperCode Fractal Explorer
 
-An interactive fractal visualization tool built with HyperCode, showcasing the language's capabilities for mathematical computing and visual programming.
-
-![Fractal Explorer Screenshot](screenshot.png)
-
-## ✨ Features
-
-- **Multiple Fractal Types**: Mandelbrot, Julia, and more
-- **Interactive Zoom**: Click and drag to explore infinite detail
-- **Color Palettes**: Multiple color schemes to choose from
-- **Performance Optimized**: Fast rendering with WebAssembly
-- **Keyboard Controls**: Intuitive navigation and adjustments
+Fractal Explorer illustrates how to draw the Mandelbrot set on a canvas.
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- HyperCode Runtime (v1.0.0 or later)
-- Modern web browser with WebAssembly support
+From the root of your HyperCode checkout, open the example directory.
 
-### Running the Demo
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/welshDog/hypercode.git
-   cd hypercode/showcase/creative-demos/fractal-explorer
-   ```
-
-2. Start the development server:
-   ```bash
-   npm install
-   npm run dev
-   ```
-
-3. Open your browser to `http://localhost:3000`
-
-## 🛠️ Development
-
-### Project Structure
-```
-fractal-explorer/
-├── src/
-│   ├── fractals/     # Fractal algorithms
-│   ├── renderer/     # WebGL/Canvas rendering
-│   ├── ui/           # User interface components
-│   └── main.hc       # Main application
-├── assets/          # Images, shaders, etc.
-└── tests/           # Unit tests
+```sh
+cd examples/creative-demos/fractal-explorer
 ```
 
-### Available Scripts
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm test` - Run tests
-- `npm run lint` - Lint code
+This directory contains two source files and has no local npm scripts.
+
+- [`index.html`](index.html) defines the `fractalCanvas` element and references `fractal.hc`.
+- [`fractal.hc`](fractal.hc) contains the HyperCode source, including the renderer and keyboard handlers.
+
+The page references a HyperCode module directly. A browser needs a compatible
+loader or build step to run it.
+
+## 🔎 Follow a Frame
+
+Start with `Mandelbrot.computePoint` to see how the iteration count is calculated.
+Then follow `FractalRenderer` to see how the code draws the image. The keyboard
+handler near the end of the file uses the arrow keys to pan, `+` and `-` to zoom,
+and `r` to reset the view.
 
 ## 📚 Learn More
 
-- [HyperCode Documentation](https://welshdog.github.io/hypercode)
+- [HyperCode Documentation](../../../docs/README.md)
 - [Fractal Mathematics](https://en.wikipedia.org/wiki/Fractal)
 - [WebGL Guide](https://webglfundamentals.org/)
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) to get started.
+Contributions are welcome! Please read our [Contributing Guide](../../../CONTRIBUTING.md) to get started.
 
 ## 📄 License
 
-This project is [MIT licensed](LICENSE).
+This project is [MIT licensed](../../../LICENSE).
