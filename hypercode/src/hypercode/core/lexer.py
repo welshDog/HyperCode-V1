@@ -240,15 +240,7 @@ class Lexer:
                     # If there's any error in parsing, keep literal as None
                     pass
             elif token_type == TokenType.STRING:
-                # Remove the quotes from the string literal
-                literal = lexeme[1:-1]
-                # Handle escape sequences
-                try:
-                    # Use a simple approach to handle common escape sequences
-                    literal = literal.encode().decode("unicode_escape")
-                except:
-                    # If there's an error in unescaping, keep the original
-                    pass
+                literal = self._decode_string_literal(lexeme[1:-1])
             elif token_type in (TokenType.TRUE, TokenType.FALSE):
                 literal = token_type == TokenType.TRUE
             elif token_type == TokenType.NIL:
@@ -266,6 +258,26 @@ class Lexer:
 
             # For debugging
             # print(f"Added token: {self.tokens[-1]}")
+
+    @staticmethod
+    def _decode_string_literal(value: str) -> str:
+        """Decode ASCII escapes and leave source Unicode code points intact."""
+        if "\\" not in value:
+            return value
+
+        def decode_ascii(match: re.Match) -> str:
+            part = match.group()
+            # A single backslash before a non-ASCII character is literal.
+            # Keep each complete pair as one escaped backslash.
+            if (len(part) - len(part.rstrip("\\"))) % 2:
+                part += "\\"
+            return part.encode("ascii").decode("unicode_escape")
+
+        try:
+            return re.sub(r"[\x00-\x7f]+", decode_ascii, value)
+        except UnicodeDecodeError:
+            # As before, keep the whole literal if an escape is malformed.
+            return value
 
     def _handle_unknown(self):
         """Handle unknown characters in the source."""
