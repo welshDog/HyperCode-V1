@@ -82,7 +82,7 @@
 ### Dependency Injection (DI)
 **What:** A design pattern where objects receive their dependencies rather than creating them.
 
-**Why:** Makes code testable, flexible, and reduces coupling.
+**Why:** Makes code testable and flexible while reducing coupling.
 
 **Example:**
 ```typescript
@@ -312,7 +312,7 @@ compute total_price with items
 ### Plugin
 **What:** A modular component that extends a system without modifying its core.
 
-**Why:** Flexibility. Add OpenAI support without changing Mistral adapter.
+**Why:** Flexibility. Add OpenAI support without changing the Mistral adapter.
 
 **HyperCode Plugins:**
 - Adapter plugins (framework-specific)
@@ -328,7 +328,7 @@ compute total_price with items
 ### Plugin Architecture
 **What:** A software design pattern where the core system is extended through pluggable modules.
 
-**Why:** Separation of concerns. Core system doesn't know about framework specifics.
+**Why:** Separation of concerns. The core system doesn't know about framework specifics.
 
 **Layers:**
 ```
@@ -430,7 +430,7 @@ compute fibonacci with n
 ---
 
 ### Streaming (Streaming Responses)
-**What:** Receiving output incrementally (chunk by chunk) rather than waiting for complete response.
+**What:** Receiving output incrementally (chunk by chunk) rather than waiting for a complete response.
 
 **Why:** Better UX. See results immediately rather than waiting seconds.
 
@@ -522,7 +522,7 @@ Tool: optimize_for_accessibility
   Description: "Optimize code for neurodivergent readability"
 ```
 
-**Standard:** MCP defines tool registry format
+**Standard:** MCP defines the tool registry format
 
 **Related:** Tool, MCP, Function Calling
 
@@ -548,7 +548,7 @@ vs. Translation (just converting syntax)
 ---
 
 ### Universal Compatibility Layer (UCL)
-**What:** Abstraction layer that makes HyperCode work with any AI framework.
+**What:** An abstraction layer that makes HyperCode work with any AI framework.
 
 **Architecture:**
 ```
@@ -563,7 +563,7 @@ Universal Compatibility Layer (single interface)
 
 **Why:** Write once, run everywhere. Application code never knows about specific frameworks.
 
-**Benefit:** Add new framework without touching application code
+**Benefit:** Add a new framework without touching application code
 
 **Related:** Adapter, Plugin Architecture, Abstraction
 
@@ -575,8 +575,6 @@ Universal Compatibility Layer (single interface)
 ---
 
 ### Validation
-**What:** Checking that generated code meets quality standards.
-
 **What:** Checking that generated code meets quality standards.
 
 **Categories:**
