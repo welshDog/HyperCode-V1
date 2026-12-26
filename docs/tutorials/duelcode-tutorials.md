@@ -36,4 +36,4 @@ To try out the tutorials:
 
 ## Contributing
 
-Have an idea for a DuelCode tutorial? We'd love your contribution! Please see our [Contributing Guidelines](../CONTRIBUTING.md) for more information.
+Have an idea for a DuelCode tutorial? We'd love your contribution! Please see our [Contributing Guidelines](../community/CONTRIBUTING.md) for more information.

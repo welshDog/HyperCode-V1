@@ -283,4 +283,4 @@ Let's build it together. 💜
 
 ---
 
-[Back to Launch Strategy](LAUNCH_STRATEGY_V1.md) | [Main Docs](README.md) | [Contributing](community/CONTRIBUTING.md)
+[Back to Launch Strategy](../getting-started/LAUNCH_STRATEGY_V1.md) | [Main Docs](../README.md) | [Contributing](../community/CONTRIBUTING.md)
