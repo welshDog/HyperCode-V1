@@ -1,6 +1,6 @@
 import sys
 
-from .repl import run, run_repl
+from .repl import run_file, run_repl
 
 
 def main():
@@ -24,14 +24,7 @@ def main():
         return
     
     if len(sys.argv) > 1:
-        filepath = sys.argv[1]
-        try:
-            with open(filepath, "r", encoding="utf-8") as f:
-                source = f.read()
-            run(source)
-        except FileNotFoundError:
-            print(f"Error: File not found at '{filepath}'")
-            sys.exit(1)
+        run_file(sys.argv[1])
     else:
         run_repl()
 
