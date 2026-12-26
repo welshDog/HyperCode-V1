@@ -11,20 +11,20 @@ week → Production-ready lexer
 
 ### IMMEDIATE ACTIONS (Next 30 min)
 
-#### 1. Setup Your Local Environment
+#### 1. Set Up Your Local Environment
 
 ```bash
-# Clone YOUR repo
-git clone https://github.com/welshDog/hypercode.git
-cd hypercode
+# Clone your fork (replace YOUR-USERNAME)
+git clone https://github.com/YOUR-USERNAME/HyperCode-V1.git
+cd HyperCode-V1
+git switch -c week-one
 
-# Create virtual environment
+# Create a virtual environment
 python3 -m venv venv
 source venv/bin/activate
 
-# Install dependencies (from our build guide)
-pip install -r requirements.txt
-pip install -r requirements-dev.txt
+# These standalone examples need only pytest
+python -m pip install pytest
 
 # Verify setup
 python --version  # Should be 3.10+
@@ -34,8 +34,8 @@ pytest --version
 #### 2. Create the Core Lexer File
 
 ```bash
-# Make sure you're in the right place
-ls -la core/  # Should exist from setup
+# Create the folders for the tutorial files
+mkdir -p core tests examples/week1
 
 # Create core/lexer.py with this EXACT content:
 ```
@@ -112,7 +112,7 @@ class HyperCodeLexer:
 
     def tokenize(self, source: str) -> List[Token]:
         """
-        Convert HyperCode source to token stream.
+        Convert HyperCode source to a token stream.
 
         Args:
             source: Raw HyperCode program text
@@ -166,7 +166,7 @@ class HyperCodeLexer:
         return self.tokens
 
     def _advance_position(self, char: str):
-        """Update position tracking after processing character"""
+        """Update position tracking after processing a character"""
         self.position += 1
         self.column += 1
 
@@ -180,7 +180,7 @@ class HyperCodeLexer:
             self._advance_position(self.source[self.position])
 
     def get_tokens(self) -> List[Token]:
-        """Return current token list"""
+        """Return the current token list"""
         return self.tokens
 
     def filter_tokens(self, exclude_types: List[TokenType] = None) -> List[Token]:
@@ -203,10 +203,11 @@ class HyperCodeLexer:
 if __name__ == "__main__":
     # Example HyperCode program: print "Hi"
     program = """
-    ; Print Hello in HyperCode
-    ++++++++  ; H = 72
-    >++++++++++  ; i = 105
-    <<.>.
+    ; Print 'H' (ASCII 72)
+    ++++++++++ ++++++++++ ++++++++++ ++++++++++ ++++++++++ ++++++++++ ++++++++++ ++ .
+
+    ; Add 33 to print 'i' (ASCII 105)
+    ++++++++++ ++++++++++ ++++++++++ +++ .
     """
 
     lexer = HyperCodeLexer()
@@ -244,7 +245,7 @@ class TestLexerBasic:
         """Lexer recognizes core 8 tokens"""
         lexer = HyperCodeLexer()
 
-        token_chars = "><+-.,"
+        token_chars = "><+-.,[]"
         for char in token_chars:
             tokens = lexer.tokenize(char)
             assert len(tokens) == 1
@@ -354,7 +355,7 @@ if __name__ == "__main__":
 
 ```bash
 # Run lexer tests
-pytest tests/test_lexer.py -v
+python -m pytest -c pytest.ini tests/test_lexer.py -v
 
 # Should see:
 # ✅ test_empty_source PASSED
@@ -370,7 +371,7 @@ git add core/lexer.py tests/test_lexer.py
 
 git commit -m "feat: implement HyperCode lexer with core 8 operations
 
-- Tokenizes HyperCode source into token stream
+- Tokenizes HyperCode source into a token stream
 - Supports core Brainfuck operations: > < + - . , [ ]
 - Adds extensions: @ (2D), # (AI-native), ; (comments)
 - Implements position tracking (line/column)
@@ -378,7 +379,7 @@ git commit -m "feat: implement HyperCode lexer with core 8 operations
 
 Closes: #1"
 
-git push origin main
+git push origin week-one
 ```
 
 ---
@@ -387,22 +388,18 @@ git push origin main
 
 ### Morning: Create Example Programs
 
-**examples/hello_world.hc**:
+**examples/week1/hi.hc**:
 
 ```hypercode
-; Hello World in HyperCode
-; Demonstrates basic output
-
+; Hi in HyperCode
 ; Print 'H' (ASCII 72)
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-.
+++++++++++ ++++++++++ ++++++++++ ++++++++++ ++++++++++ ++++++++++ ++++++++++ ++ .
 
-; Print 'i' (ASCII 105)
->+++++++++++++++++++++++++++++++++++++++++++++++
-.
+; Add 33 to print 'i' (ASCII 105)
+++++++++++ ++++++++++ ++++++++++ +++ .
 ```
 
-**examples/fibonacci.hc**:
+**examples/week1/fibonacci.hc**:
 
 ```hypercode
 ; Fibonacci sequence
@@ -422,50 +419,56 @@ git push origin main
 
 **Add to README.md**:
 
-```markdown
+````markdown
 ## 🚀 Quick Start
 
 ### Setup
 
-\`\`\`bash python3 -m venv venv source venv/bin/activate pip install -r requirements.txt
-\`\`\`
+```bash
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install pytest
+```
 
 ### Run Lexer
 
-\`\`\`bash python core/lexer.py pytest tests/test_lexer.py -v \`\`\`
+```bash
+python core/lexer.py
+python -m pytest -c pytest.ini tests/test_lexer.py -v
+```
 
 ### Example Programs
 
-\`\`\`bash
-
+```bash
 # Coming soon: compile and run examples
-
-python -m hypercode.compiler examples/hello_world.hc -o hello.js node hello.js \`\`\`
+# python -m hypercode.compiler examples/week1/hi.hc -o hello.js
+# node hello.js
+```
 
 ## 📚 Documentation
 
-- [Language Spec](docs/LANGUAGE_SPEC.md)
-- [API Compatibility](docs/AI_COMPAT.md)
+- [Language Spec](docs/reference/LANGUAGE_SPEC.md)
+- [API Compatibility](docs/ai/AI_COMPAT.md)
 - [Accessibility Guide](docs/ACCESSIBILITY.md)
 
 ## 🤝 Contributing
 
-See [CONTRIBUTING.md](community/CONTRIBUTING.md)
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md)
+````
 
 ### Evening: Second Commit
 
 ```bash
-git add examples/ README.md
+git add examples/week1/ README.md
 
 git commit -m "docs: add example programs and setup instructions
 
-- Add Hello World example
+- Add Hi example
 - Add Fibonacci example
 - Update README with quick start
 - Link to documentation"
 
-git push origin main
+git push origin week-one
 ```
 
 ---
@@ -474,7 +477,7 @@ git push origin main
 
 ### Parser Skeleton (Next Deliverable)
 
-**Goal**: Create AST (Abstract Syntax Tree) from tokens
+**Goal**: Create an abstract syntax tree (AST) from tokens
 
 **core/parser.py** (skeleton):
 
@@ -516,7 +519,7 @@ class ASTNode:
 
 class HyperCodeParser:
     """
-    Parses token stream into Abstract Syntax Tree.
+    Parses a token stream into an abstract syntax tree.
 
     Grammar (simplified):
     program ::= (operation)*
@@ -529,7 +532,7 @@ class HyperCodeParser:
         self.position = 0
 
     def parse(self) -> ASTNode:
-        """Parse tokens into AST"""
+        """Parse tokens into an AST"""
         program = ASTNode(NodeType.PROGRAM)
 
         while self.position < len(self.tokens):
@@ -576,15 +579,13 @@ class HyperCodeParser:
 
         while (self.position < len(self.tokens) and
                self.tokens[self.position].type != TokenType.LOOP_END):
-            # Recursive parse loop body
+            # Parse the loop body recursively
             token = self.tokens[self.position]
 
             if token.type == TokenType.LOOP_START:
                 nested_loop = self._parse_loop()
                 loop_node.children.append(nested_loop)
             else:
-                # Delegate to main parse logic
-                self.position -= 1  # Back up
                 node = self._parse_single()
                 loop_node.children.append(node)
 
@@ -592,7 +593,7 @@ class HyperCodeParser:
         return loop_node
 
     def _parse_single(self) -> ASTNode:
-        """Parse single operation"""
+        """Parse a single operation"""
         token = self.tokens[self.position]
         self.position += 1
 
@@ -628,7 +629,7 @@ class TestParserBasic:
     """Test basic parsing"""
 
     def test_single_operation(self):
-        """Parser handles single operation"""
+        """The parser handles a single operation"""
         lexer = HyperCodeLexer()
         tokens = lexer.tokenize("+")
 
@@ -640,7 +641,7 @@ class TestParserBasic:
         assert ast.children[0].node_type == NodeType.INCR
 
     def test_sequence(self):
-        """Parser handles operation sequence"""
+        """The parser handles a sequence of operations"""
         lexer = HyperCodeLexer()
         tokens = lexer.tokenize("+++><.")
 
@@ -648,6 +649,18 @@ class TestParserBasic:
         ast = parser.parse()
 
         assert len(ast.children) == 6
+
+    def test_nested_loop(self):
+        tokens = HyperCodeLexer().tokenize("[+[->]<].")
+        loop, output = HyperCodeParser(tokens).parse().children
+        assert loop.node_type == NodeType.LOOP
+        assert [n.node_type for n in loop.children] == [
+            NodeType.INCR, NodeType.LOOP, NodeType.POP
+        ]
+        assert [n.node_type for n in loop.children[1].children] == [
+            NodeType.DECR, NodeType.PUSH
+        ]
+        assert output.node_type == NodeType.OUTPUT
 
 
 if __name__ == "__main__":
@@ -661,19 +674,19 @@ git add core/parser.py tests/test_parser.py
 
 git commit -m "feat: implement HyperCode parser with AST generation
 
-- Convert token stream to Abstract Syntax Tree
+- Convert a token stream to an abstract syntax tree
 - Support loop nesting (recursive parsing)
 - AST node types for all core operations
 - Parser tests for basic operations and sequences
 
 Work towards: #2"
 
-git push origin main
+git push origin week-one
 ```
 
 ---
 
-## 📊 BY END OF WEEK (Friday Nov 15)
+## 📊 BY END OF WEEK (Friday Nov 14)
 
 ### Milestone Checklist
 
@@ -699,14 +712,14 @@ git push origin main
 
 - **Backends**: JavaScript compilation (Week 2 focus)
 - **Goal**: Parse → Valid JavaScript output
-- **Deliverable**: `examples/hello_world.hc` → `hello.js` → `"Hello World"`
+- **Deliverable**: `examples/week1/hi.hc` → `hello.js` → `"Hi"`
 
 ---
 
 ## 🔥 YOUR POWER MOVES THIS WEEK
 
 1. ✅ **Commit daily** (even small wins count!)
-2. ✅ **Tests first** (write test, write code, watch pass)
+2. ✅ **Tests first** (write a test, write code, watch the test pass)
 3. ✅ **Share progress** (tweet/Discord = motivation!)
 4. ✅ **Document as you go** (future you = grateful you)
 5. ✅ **HYPERFOCUS** (this is your zone!)
