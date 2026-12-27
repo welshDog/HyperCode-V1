@@ -14,3 +14,7 @@ This directory contains guides and resources to help you get started with HyperC
 1. Check out the [installation guide](INSTALL.md)
 2. Try the [quick start tutorial](quickstart-checklist.md)
 3. Explore the [examples](../examples) directory
+
+## 🌍 Other Languages
+
+- [Español (Spanish)](../es/getting-started.md) - Tu Primer Programa en HyperCode
