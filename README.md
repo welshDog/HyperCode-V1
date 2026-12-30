@@ -85,6 +85,9 @@ Learns from forgotten languages:
 
 ## 🚀 Get Started in 3 Minutes
 
+### **中文入门指南 (Getting Started in Chinese)**
+如果你是中文用户，请查看我们的 [简体中文入门指南](./docs/guides/GETTING_STARTED_ZH.md)。
+
 ### **Option 1: Quick Install (Recommended for ADHD brains)**
 
 ```bash
